@@ -20,6 +20,10 @@
   cursor: default;
 }
 
+.unitExpanded {
+  flex-grow: 2.6;
+}
+
 /* Fixed-width, centred photo: the panel reveals more of it as it widens, so nothing rescales mid-transition */
 .photo {
   inset: 0 auto 0 50% !important;
@@ -28,6 +32,10 @@
   object-fit: cover;
   filter: grayscale(1) brightness(0.72);
   transition: filter 0.5s ease;
+}
+
+.expandedPhoto {
+  filter: none !important;
 }
 
 .label {
@@ -40,33 +48,22 @@
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
   pointer-events: none;
   white-space: nowrap;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+.labelVisible {
   opacity: 1;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  visibility: visible;
+  transform: scale(1.05);
 }
 
-.unit:hover,
-.unit:focus-visible {
-  flex-grow: 2.6;
-  outline: none;
-}
-
-.unit:hover .photo,
-.unit:focus-visible .photo {
-  filter: none;
-}
-
-/* When the units list is hovered, collapse/hide labels for others */
-.units:hover .label {
+.labelCollapsed {
   opacity: 0;
+  visibility: hidden;
   transform: scale(0.85);
+  pointer-events: none;
 }
 
-/* The hovered unit keeps its label visible and crisp */
-.unit:hover .label,
-.unit:focus-visible .label {
-  opacity: 1;
-  transform: scale(1.08);
-}
 
 @media (max-width: 767px) {
   .units {

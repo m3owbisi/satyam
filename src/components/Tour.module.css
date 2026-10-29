@@ -35,9 +35,9 @@
   z-index: 15;
   display: flex;
   align-items: center;
-  gap: clamp(8px, 0.8vw, 14px);
-  /* Balanced width matching Figma: leaves generous space for bottom-right controls */
-  width: min(1040px, calc(100vw - 360px));
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100vw - 2 * var(--inset-x));
 }
 
 .arrow {
@@ -50,8 +50,7 @@
   padding: 0;
   border-radius: 50%;
   border: 1.2px solid #FEF3CA;
-  background: rgba(197, 162, 98, 0.15);
-  background-color: rgba(18, 16, 12, 0.55);
+  background: rgba(18, 16, 12, 0.65);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #FEF3CA;
@@ -72,23 +71,43 @@
 }
 
 .arrow svg {
-  width: 58%;
-  height: 58%;
+  width: 52%;
+  height: 52%;
   display: block;
+  fill: currentColor;
+  color: inherit;
+  transition: fill 0.25s ease, color 0.25s ease;
+}
+
+.arrow svg path {
+  fill: currentColor;
+}
+
+/* Tabs viewport: exactly 603px matching Frame 51.svg so only 3 full pills and ~0.70 of 4th pill is visible */
+.trackContainer {
+  width: 603px;
+  max-width: calc(100vw - 120px);
+  height: 42px;
+  overflow: hidden;
+  border-radius: 21px;
+  flex: none;
+  display: flex;
+  position: relative;
 }
 
 .track {
   display: flex;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
+  gap: 7px;
+  width: 100%;
+  height: 100%;
   overflow-x: auto;
   scrollbar-width: none;
   scroll-behavior: smooth;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  padding: 4px 2px;
+  padding: 0;
+  margin: 0;
 }
 
 .track:active {
@@ -99,45 +118,59 @@
   display: none;
 }
 
-/* Pills matching Figma design Frame 51.svg */
+/* Luxury Pills matching Frame 51.svg & reference image: 159x42 rounded pills */
 .pill {
-  flex: none;
-  height: clamp(38px, 2.3vw, 42px);
-  padding: 0 clamp(16px, 1.4vw, 24px);
-  border-radius: 999px;
-  border: 1px solid rgba(254, 243, 202, 0.35);
-  background: linear-gradient(180deg, rgba(197, 162, 98, 0.42) 0%, rgba(20, 18, 14, 0.82) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  flex: 0 0 159px;
+  width: 159px;
+  height: 42px;
+  border-radius: 21px;
+  border: 1px solid rgba(197, 162, 98, 0.3);
+  /* Darkish default state matching Frame 51.svg and left pill in user image */
+  background: rgba(37, 34, 28, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #FEF3CA;
-  font: 500 clamp(0.82rem, 0.88vw, 0.95rem) / 1 var(--font-body);
-  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  padding: 0 12px;
 }
 
+/* Lightish & darkish toggle effect on hover and active state matching right pill in user image */
 .pill:hover {
-  background: linear-gradient(180deg, rgba(220, 185, 120, 0.65) 0%, rgba(45, 38, 28, 0.92) 100%);
+  background: linear-gradient(180deg, #96846a 0%, #7d6c54 100%);
   border-color: #FEF3CA;
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(207, 167, 96, 0.5);
+  color: #FEF3CA;
+  box-shadow: 0 0 16px rgba(150, 132, 106, 0.5);
   transform: translateY(-1px);
 }
 
 .pill[aria-selected="true"] {
-  background: linear-gradient(180deg, #FEF3CA 0%, #D4AF67 100%);
+  background: linear-gradient(180deg, #96846a 0%, #7d6c54 100%);
   border-color: #FEF3CA;
-  color: #14110A;
-  font-weight: 700;
-  box-shadow: 0 0 20px rgba(254, 243, 202, 0.65);
+  color: #FEF3CA;
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(150, 132, 106, 0.6);
   transform: translateY(-1px);
 }
 
 @media (max-width: 1024px) {
   .rooms {
-    width: calc(100vw - 2 * var(--inset-x));
     bottom: calc(var(--inset-bottom) + 52px);
+    gap: 8px;
+  }
+
+  .trackContainer {
+    width: min(603px, calc(100vw - 110px));
   }
 }
+
