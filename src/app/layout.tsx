@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource/playfair-display/500.css";
+import "@fontsource/playfair-display/700.css";
 import "@fontsource/source-sans-3/300.css";
 import "@fontsource/source-sans-3/400.css";
 import "./globals.css";

@@ -85,7 +85,7 @@
   fill: currentColor;
 }
 
-/* Tabs viewport: scaled proportionally with buttons, max 603px */
+/* Tabs viewport: scaled proportionally with buttons, max 603px with edge fade gradients */
 .trackContainer {
   width: clamp(480px, 31.4vw, 603px);
   max-width: calc(100vw - 110px);
@@ -98,6 +98,8 @@
   flex: none;
   display: flex;
   position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 28px, black calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 28px, black calc(100% - 28px), transparent 100%);
 }
 
 /* Frame 47: auto layout flex-direction row, gap 7px */

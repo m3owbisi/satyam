@@ -359,13 +359,13 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
   width: 100%;
   height: 100%;
   cursor: pointer;
-  filter: drop-shadow(0 0 8px rgba(254, 243, 202, 0.75));
-  transition: transform 0.25s ease, filter 0.25s ease;
+  filter: none;
+  transition: transform 0.25s ease;
 }
 
 .no-touch .link-hotspot:hover .link-hotspot-icon {
-  transform: scale(1.15);
-  filter: drop-shadow(0 0 16px rgba(254, 243, 202, 1));
+  transform: scale(1.12);
+  filter: none;
 }
 
 .link-hotspot-tooltip {
@@ -375,25 +375,25 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
 
   margin-left: 10px;
 
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 
   max-width: 300px;
 
-  padding: 6px 14px;
+  padding: 6px 16px;
 
   border-radius: 999px;
-  border: 1px solid rgba(254, 243, 202, 0.6);
+  border: none;
 
-  background-color: rgba(26, 23, 18, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.77);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   color: #FEF3CA;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  box-shadow: none;
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -402,19 +402,14 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
   cursor: pointer;
 
   opacity: 0;
+  pointer-events: none;
 
-  -ms-transform: translateX(-8px);
-  -webkit-transform: translateX(-8px);
-  transform: translateX(-8px);
+  -ms-transform: translateX(-6px);
+  -webkit-transform: translateX(-6px);
+  transform: translateX(-6px);
 
-  -webkit-transition: -ms-transform 0.3s,
-                      -webkit-transform 0.3s,
-                      transform 0.3s,
-                      opacity 0.3s;
-  transition: -ms-transform 0.3s,
-              -webkit-transform 0.3s,
-              transform 0.3s,
-              opacity 0.3s;
+  -webkit-transition: opacity 0.25s ease, -webkit-transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .mobile .link-hotspot {
@@ -423,22 +418,15 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
 
 .no-touch .link-hotspot:hover .link-hotspot-tooltip {
   opacity: 1;
+  pointer-events: auto;
   -ms-transform: translateX(0);
   -webkit-transform: translateX(0);
   transform: translateX(0);
 }
 
-/* Prevent tooltip from triggering */
-.link-hotspot-tooltip {
-  pointer-events: none;
-}
-.no-touch .link-hotspot:hover .link-hotspot-tooltip {
-  pointer-events: all;
-}
-
 /* Fallback mode without pointer-events (IE8-10) */
 .tooltip-fallback .link-hotspot-tooltip {
-  display: none;
+  display: block;
 }
 .no-touch .tooltip-fallback .link-hotspot:hover .link-hotspot-tooltip {
   display: block;
