@@ -1,0 +1,83 @@
+:root {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Figma 1920x1080: logo top 81 / right 100; fullscreen button bottom ~56 */
+  --inset-x: clamp(20px, 5.2vw, 100px);
+  --inset-top: clamp(20px, 4.2vw, 81px);
+  --inset-bottom: clamp(20px, 2.9vw, 56px);
+  --logo-w: clamp(150px, 14.2vw, 273px);
+  --btn-icon-size: clamp(30px, 1.77vw, 34px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: #000;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid #e2cb68;
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes drop {
+  from { opacity: 0; translate: 0 -14px; }
+}
+
+.enter-up { animation: rise 0.7s var(--ease) var(--d, 0s) backwards; }
+.enter-fade { animation: fade 0.5s ease backwards; }
+.enter-down { animation: drop 0.7s var(--ease) var(--d, 0s) backwards; }
+.d1 { --d: 0.2s; }
+.d2 { --d: 0.4s; }
+.d3 { --d: 0.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* The eye button hides every control except the logo and itself */
+.hideable {
+  transition: opacity 0.25s ease, visibility 0s;
+}
+
+html[data-ui-hidden] .hideable {
+  opacity: 0;
+  visibility: hidden;
+}

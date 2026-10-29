@@ -1,0 +1,77 @@
+{
+  "brand": {
+    "name": "Satyam",
+    "property": "One Crest",
+    "logo": {
+      "src": "/images/logo.png",
+      "alt": "One Crest",
+      "width": 820,
+      "height": 175
+    }
+  },
+  "hero": {
+    "image": {
+      "src": "/images/hero.jpg",
+      "alt": "A woman in a champagne gown seated on a tan leather sofa in a dark marble living room, with a night city skyline behind her"
+    },
+    "headline": [
+      "LIVE THE",
+      "SHOWSTOPPER LIFE"
+    ],
+    "body": "An unparalleled living experience shaped by texture, artistry and unmistakable flair where every creation is made to feel tailored, bold, refined and unforgettable. ONE CREST brings this spirit into its most important lifestyle spaces.",
+    "cta": {
+      "label": "EXPERIENCE NOW",
+      "href": "/experience"
+    }
+  },
+  "units": {
+    "title": "Choose your home",
+    "items": [
+      {
+        "label": "2 BHK",
+        "href": "/living-room",
+        "image": {
+          "src": "/images/unit-2bhk.jpg",
+          "alt": "2 BHK living room with a marble feature wall and zebra-print rug"
+        }
+      },
+      {
+        "label": "3 BHK 1",
+        "href": "/living-room",
+        "image": {
+          "src": "/images/unit-3bhk-1.jpg",
+          "alt": "3 BHK living room with a sculpted gold feature wall and leopard-print sofa"
+        }
+      },
+      {
+        "label": "3 BHK 2",
+        "href": "/living-room",
+        "image": {
+          "src": "/images/unit-3bhk-2.jpg",
+          "alt": "3 BHK living room with a curved cream sofa and framed portrait"
+        }
+      },
+      {
+        "label": "4 BHK",
+        "href": "/living-room",
+        "image": {
+          "src": "/images/unit-4bhk.jpg",
+          "alt": "4 BHK master bedroom with a tufted bench and zebra cushion"
+        }
+      }
+    ]
+  },
+  "tour": {
+    "title": "Living Room",
+    "image": {
+      "src": "/images/living-room.jpg",
+      "alt": "Living room with a marble wall, looping gold chandelier and a zebra-print rug"
+    },
+    "rooms": [
+      "LIVING ROOM",
+      "KITCHEN",
+      "BEDROOM 1",
+      "BEDROOM 2"
+    ]
+  }
+}

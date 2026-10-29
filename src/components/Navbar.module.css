@@ -1,0 +1,20 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.logo {
+  position: absolute;
+  top: var(--inset-top);
+  right: var(--inset-x);
+  width: var(--logo-w);
+  pointer-events: auto;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

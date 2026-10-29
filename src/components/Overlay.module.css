@@ -1,0 +1,30 @@
+.overlay {
+  position: fixed;
+  right: var(--inset-x);
+  bottom: var(--inset-bottom);
+  z-index: 10;
+  display: flex;
+  gap: clamp(10px, 1.1vw, 20px);
+}
+
+.btn {
+  display: block;
+  flex: none;
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), filter 0.25s ease;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(207, 167, 96, 0.6));
+}
+
+.btn:active {
+  transform: scale(0.96);
+}

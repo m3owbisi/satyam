@@ -1,0 +1,81 @@
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Figma "living 1": 20% black on the photo, plus the page scrim */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.rooms {
+  position: fixed;
+  bottom: var(--inset-bottom);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(703px, calc(100vw - 2 * var(--inset-x)));
+}
+
+.arrow {
+  flex: none;
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff1cf;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), filter 0.25s ease;
+}
+
+.arrow:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(207, 167, 96, 0.6));
+}
+
+.track {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: none;
+  height: clamp(36px, 2.2vw, 42px);
+  padding: 0 clamp(20px, 1.6vw, 30px);
+  border: 0;
+  border-radius: 999px;
+  background: #9a8a6e;
+  color: #fff1cf;
+  font: 400 clamp(0.85rem, 0.9vw, 1.0625rem) / 1 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.pill:hover {
+  background: #b09d7c;
+}
+
+.pill[aria-selected="true"] {
+  background: #322f2b;
+}

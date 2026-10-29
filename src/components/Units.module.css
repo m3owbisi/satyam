@@ -1,0 +1,59 @@
+.units {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  background: #000;
+}
+
+.unit {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex-grow 0.6s var(--ease);
+}
+
+/* Fixed-width, centred photo: the panel reveals more of it as it widens, so nothing rescales mid-transition */
+.photo {
+  inset: 0 auto 0 50% !important;
+  width: 62.5vw !important;
+  translate: -50% 0;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.72);
+  transition: filter 0.5s ease;
+}
+
+.label {
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  text-align: center;
+  color: #f5a524;
+  font: 700 clamp(1.4rem, 2.1vw, 2.5rem) / 1 var(--font-serif);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.unit:hover,
+.unit:focus-visible {
+  flex-grow: 2.6;
+  outline: none;
+}
+
+.unit:hover .photo,
+.unit:focus-visible .photo {
+  filter: none;
+}
+
+@media (max-width: 767px) {
+  .units {
+    flex-direction: column;
+  }
+
+  .photo {
+    inset: 0 !important;
+    width: 100% !important;
+    translate: none;
+  }
+}
