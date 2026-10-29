@@ -1,0 +1,21 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-2.3" y="-6.3" width="60.6" height="62.3"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6.65px);clip-path:url(#bgblur_0_1_27_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_d_1_27)" data-figma-bg-blur-radius="13.3">
+<rect x="11" y="7" width="34" height="34" rx="17" fill="#C5A262" fill-opacity="0.2" shape-rendering="crispEdges"/>
+<rect x="11" y="7" width="34" height="34" rx="17" fill="black" fill-opacity="0.4" shape-rendering="crispEdges"/>
+<rect x="11.5" y="7.5" width="33" height="33" rx="16.5" stroke="#FEF3CA" shape-rendering="crispEdges"/>
+</g>
+<path d="M26.228 18.034L26.116 18.0678L23.6263 20.5717C22.1374 22.069 21.1093 23.1274 21.0687 23.2046C20.977 23.3786 20.9771 23.6438 21.0688 23.8176C21.1093 23.8943 22.1349 24.9518 23.5945 26.422L26.052 28.8973L26.171 28.9468C26.7359 29.182 27.3175 28.5932 27.0623 28.0445C27.0218 27.9574 26.4083 27.3174 25.1755 26.0764C24.1707 25.0649 23.3487 24.2265 23.3487 24.2132C23.3487 24.2 26.0972 24.1854 29.4565 24.1809L35.5642 24.1726L35.703 24.0743C35.7793 24.0203 35.8773 23.9114 35.9208 23.8323L36 23.6886L35.9991 23.5111C35.9976 23.2255 35.8452 22.9892 35.5943 22.8835L35.4758 22.8335H29.4122C26.0773 22.8335 23.3487 22.8229 23.3487 22.8099C23.3487 22.797 24.1894 21.9367 25.217 20.8982L27.0852 19.01L27.1187 18.8476C27.2306 18.304 26.7593 17.8735 26.228 18.034Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FEF3CA"/>
+<defs>
+<filter id="filter0_d_1_27" x="-2.3" y="-6.3" width="60.6" height="62.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="5.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0313726 0 0 0 0 0.203922 0 0 0 0 0.372549 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_27"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_27" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_1_27_clip_path" transform="translate(2.3 6.3)"><rect x="11" y="7" width="34" height="34" rx="17"/>
+</clipPath></defs>
+</svg>

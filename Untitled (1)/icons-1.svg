@@ -1,0 +1,21 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-2.3" y="-6.3" width="60.6" height="62.3"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(6.65px);clip-path:url(#bgblur_0_1_28_clip_path);height:100%;width:100%"></div></foreignObject><g filter="url(#filter0_d_1_28)" data-figma-bg-blur-radius="13.3">
+<rect width="34" height="34" rx="17" transform="matrix(-1 0 0 1 45 7)" fill="#C5A262" fill-opacity="0.2" shape-rendering="crispEdges"/>
+<rect width="34" height="34" rx="17" transform="matrix(-1 0 0 1 45 7)" fill="black" fill-opacity="0.4" shape-rendering="crispEdges"/>
+<rect x="-0.5" y="0.5" width="33" height="33" rx="16.5" transform="matrix(-1 0 0 1 44 7)" stroke="#FEF3CA" shape-rendering="crispEdges"/>
+</g>
+<path d="M29.772 18.034L29.884 18.0678L32.3737 20.5717C33.8626 22.069 34.8907 23.1274 34.9313 23.2046C35.023 23.3786 35.0229 23.6438 34.9312 23.8176C34.8907 23.8943 33.8651 24.9518 32.4055 26.422L29.948 28.8973L29.829 28.9468C29.2641 29.182 28.6825 28.5932 28.9377 28.0445C28.9782 27.9574 29.5917 27.3174 30.8245 26.0764C31.8293 25.0649 32.6513 24.2265 32.6513 24.2132C32.6513 24.2 29.9028 24.1854 26.5435 24.1809L20.4358 24.1726L20.297 24.0743C20.2207 24.0203 20.1227 23.9114 20.0792 23.8323L20 23.6886L20.0009 23.5111C20.0024 23.2255 20.1548 22.9892 20.4057 22.8835L20.5242 22.8335H26.5878C29.9227 22.8335 32.6513 22.8229 32.6513 22.8099C32.6513 22.797 31.8106 21.9367 30.783 20.8982L28.9148 19.01L28.8813 18.8476C28.7694 18.304 29.2407 17.8735 29.772 18.034Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FEF3CA"/>
+<defs>
+<filter id="filter0_d_1_28" x="-2.3" y="-6.3" width="60.6" height="62.3" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="5.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0313726 0 0 0 0 0.203922 0 0 0 0 0.372549 0 0 0 0.2 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_28"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_28" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_1_28_clip_path" transform="translate(2.3 6.3)"><rect width="34" height="34" rx="17" transform="matrix(-1 0 0 1 45 7)"/>
+</clipPath></defs>
+</svg>
