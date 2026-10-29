@@ -2,29 +2,45 @@
   position: fixed;
   right: var(--inset-x);
   bottom: var(--inset-bottom);
-  z-index: 10;
+  z-index: 20;
   display: flex;
-  gap: clamp(10px, 1.1vw, 20px);
+  align-items: center;
+  gap: clamp(10px, 0.8vw, 14px);
 }
 
 .btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: var(--btn-icon-size);
   height: var(--btn-icon-size);
   padding: 0;
-  border: 0;
-  background: none;
-  color: #fff;
+  border-radius: 50%;
+  border: 1.2px solid #FEF3CA;
+  background: rgba(197, 162, 98, 0.15);
+  background-color: rgba(18, 16, 12, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FEF3CA;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), filter 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
 }
 
 .btn:hover {
+  background-color: #FFF1CF !important;
+  border-color: #cfa760 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 18px rgba(207, 167, 96, 0.6) !important;
   transform: scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(207, 167, 96, 0.6));
 }
 
 .btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
+}
+
+.btn svg {
+  width: 52%;
+  height: 52%;
+  transition: stroke 0.25s ease, fill 0.25s ease;
 }

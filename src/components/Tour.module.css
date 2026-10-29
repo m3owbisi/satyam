@@ -3,17 +3,28 @@
   inset: 0;
   z-index: 5;
   background: #000;
+  overflow: hidden;
 }
 
-.photo {
-  object-fit: cover;
+.panoFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
-/* Figma "living 1": 20% black on the photo, plus the page scrim */
-.dim {
+/* Subtle luxury top and bottom gradient vignette for seamless control contrast */
+.vignette {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0) 15%,
+    rgba(0, 0, 0, 0) 72%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
 }
 
 .rooms {
@@ -21,28 +32,49 @@
   bottom: var(--inset-bottom);
   left: 50%;
   translate: -50% 0;
-  z-index: 10;
+  z-index: 15;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: min(703px, calc(100vw - 2 * var(--inset-x)));
+  gap: clamp(8px, 0.8vw, 14px);
+  /* Balanced width matching Figma: leaves generous space for bottom-right controls */
+  width: min(1040px, calc(100vw - 360px));
 }
 
 .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: var(--btn-icon-size);
   height: var(--btn-icon-size);
   padding: 0;
-  border: 0;
-  background: none;
-  color: #fff1cf;
+  border-radius: 50%;
+  border: 1.2px solid #FEF3CA;
+  background: rgba(197, 162, 98, 0.15);
+  background-color: rgba(18, 16, 12, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FEF3CA;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), filter 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
 }
 
 .arrow:hover {
+  background-color: #FFF1CF !important;
+  border-color: #cfa760 !important;
+  color: #000000 !important;
+  box-shadow: 0 0 18px rgba(207, 167, 96, 0.6) !important;
   transform: scale(1.08);
-  filter: drop-shadow(0 0 8px rgba(207, 167, 96, 0.6));
+}
+
+.arrow:active {
+  transform: scale(0.95);
+}
+
+.arrow svg {
+  width: 58%;
+  height: 58%;
+  display: block;
 }
 
 .track {
@@ -52,30 +84,60 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
+  scroll-behavior: smooth;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 4px 2px;
+}
+
+.track:active {
+  cursor: grabbing;
 }
 
 .track::-webkit-scrollbar {
   display: none;
 }
 
+/* Pills matching Figma design Frame 51.svg */
 .pill {
   flex: none;
-  height: clamp(36px, 2.2vw, 42px);
-  padding: 0 clamp(20px, 1.6vw, 30px);
-  border: 0;
+  height: clamp(38px, 2.3vw, 42px);
+  padding: 0 clamp(16px, 1.4vw, 24px);
   border-radius: 999px;
-  background: #9a8a6e;
-  color: #fff1cf;
-  font: 400 clamp(0.85rem, 0.9vw, 1.0625rem) / 1 var(--font-body);
+  border: 1px solid rgba(254, 243, 202, 0.35);
+  background: linear-gradient(180deg, rgba(197, 162, 98, 0.42) 0%, rgba(20, 18, 14, 0.82) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FEF3CA;
+  font: 500 clamp(0.82rem, 0.88vw, 0.95rem) / 1 var(--font-body);
+  letter-spacing: 0.05em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.25s ease;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 .pill:hover {
-  background: #b09d7c;
+  background: linear-gradient(180deg, rgba(220, 185, 120, 0.65) 0%, rgba(45, 38, 28, 0.92) 100%);
+  border-color: #FEF3CA;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(207, 167, 96, 0.5);
+  transform: translateY(-1px);
 }
 
 .pill[aria-selected="true"] {
-  background: #322f2b;
+  background: linear-gradient(180deg, #FEF3CA 0%, #D4AF67 100%);
+  border-color: #FEF3CA;
+  color: #14110A;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(254, 243, 202, 0.65);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .rooms {
+    width: calc(100vw - 2 * var(--inset-x));
+    bottom: calc(var(--inset-bottom) + 52px);
+  }
 }

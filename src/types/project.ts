@@ -19,11 +19,19 @@ export interface Project extends ProjectScreens {
 
 export interface Unit {
   label: string;
-  href: string;
+  href?: string;
+  hasPano?: boolean;
   image: ImageAsset;
+}
+
+export interface RoomItem {
+  id: string;
+  label: string;
+  sceneId: string;
+  image: string;
 }
 
 export interface ProjectScreens {
   units: { title: string; items: Unit[] };
-  tour: { title: string; image: ImageAsset; rooms: string[] };
+  tour: { title: string; defaultSceneId?: string; rooms: RoomItem[] };
 }

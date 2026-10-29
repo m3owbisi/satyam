@@ -29,7 +29,7 @@
     "items": [
       {
         "label": "2 BHK",
-        "href": "/living-room",
+        "hasPano": false,
         "image": {
           "src": "/images/unit-2bhk.jpg",
           "alt": "2 BHK living room with a marble feature wall and zebra-print rug"
@@ -38,6 +38,7 @@
       {
         "label": "3 BHK 1",
         "href": "/living-room",
+        "hasPano": true,
         "image": {
           "src": "/images/unit-3bhk-1.jpg",
           "alt": "3 BHK living room with a sculpted gold feature wall and leopard-print sofa"
@@ -45,7 +46,7 @@
       },
       {
         "label": "3 BHK 2",
-        "href": "/living-room",
+        "hasPano": false,
         "image": {
           "src": "/images/unit-3bhk-2.jpg",
           "alt": "3 BHK living room with a curved cream sofa and framed portrait"
@@ -53,7 +54,7 @@
       },
       {
         "label": "4 BHK",
-        "href": "/living-room",
+        "hasPano": false,
         "image": {
           "src": "/images/unit-4bhk.jpg",
           "alt": "4 BHK master bedroom with a tufted bench and zebra cushion"
@@ -62,16 +63,75 @@
     ]
   },
   "tour": {
-    "title": "Living Room",
-    "image": {
-      "src": "/images/living-room.jpg",
-      "alt": "Living room with a marble wall, looping gold chandelier and a zebra-print rug"
-    },
+    "title": "360° Virtual Tour",
+    "defaultSceneId": "0-living",
     "rooms": [
-      "LIVING ROOM",
-      "KITCHEN",
-      "BEDROOM 1",
-      "BEDROOM 2"
+      {
+        "id": "living-room",
+        "label": "LIVING ROOM",
+        "sceneId": "0-living",
+        "image": "Living.jpg"
+      },
+      {
+        "id": "kitchen",
+        "label": "KITCHEN",
+        "sceneId": "10-kitchen",
+        "image": "Kitchen.jpg"
+      },
+      {
+        "id": "bedroom-1",
+        "label": "BEDROOM 1",
+        "sceneId": "1-master-bedroom-",
+        "image": "master Bedroom .jpg"
+      },
+      {
+        "id": "bedroom-2",
+        "label": "BEDROOM 2",
+        "sceneId": "2-bedroom-02",
+        "image": "Bedroom 02.jpg"
+      },
+      {
+        "id": "bedroom-3",
+        "label": "BEDROOM 3",
+        "sceneId": "3-master-bedroom-02",
+        "image": "Master Bedroom 02.jpg"
+      },
+      {
+        "id": "walk-in-wardrobe",
+        "label": "WALK IN WARDROBE",
+        "sceneId": "7-master-wiw",
+        "image": "Master WIW.jpg"
+      },
+      {
+        "id": "foyer",
+        "label": "FOYER",
+        "sceneId": "8-foyer",
+        "image": "Foyer.jpg"
+      },
+      {
+        "id": "dining",
+        "label": "DINING",
+        "sceneId": "9-dining",
+        "image": "Dining.jpg"
+      },
+      {
+        "id": "living-balcony",
+        "label": "LIVING BALCONY",
+        "sceneId": "4-balcony",
+        "image": "Balcony.jpg"
+      },
+      {
+        "id": "master-bedroom-balcony",
+        "label": "MASTER BEDROOM BALCONY",
+        "sceneId": "5-master-bedroom-balcony",
+        "image": "Master Bedroom Balcony.jpg"
+      },
+      {
+        "id": "bedroom-balcony",
+        "label": "BEDROOM BALCONY",
+        "sceneId": "6-bedrooms-balcony",
+        "image": "Bedrooms Balcony.jpg"
+      }
     ]
   }
 }
