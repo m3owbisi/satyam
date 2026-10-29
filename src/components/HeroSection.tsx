@@ -1,3 +1,5 @@
+"use client";
+
 import HeroPhoto from "./HeroPhoto";
 import Link from "next/link";
 import { useProject } from "@/hooks/useProject";
@@ -5,6 +7,13 @@ import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
   const { brand, hero } = useProject();
+
+  const handleCtaClick = () => {
+    if (typeof document !== "undefined" && !document.fullscreenElement && document.fullscreenEnabled) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
+
   return (
     <section className={styles.hero}>
       <HeroPhoto src={hero.image.src} alt={hero.image.alt} />
@@ -20,7 +29,7 @@ export default function HeroSection() {
           ))}
         </h1>
         <p className={`enter-up d2 ${styles.body}`}>{hero.body}</p>
-        <Link href={hero.cta.href} className={`enter-up d3 ${styles.cta}`}>
+        <Link href={hero.cta.href} onClick={handleCtaClick} className={`enter-up d3 ${styles.cta}`}>
           {hero.cta.label}
         </Link>
       </div>

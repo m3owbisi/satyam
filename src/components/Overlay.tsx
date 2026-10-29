@@ -60,7 +60,7 @@ export default function Overlay() {
           </Link>
         </>
       )}
-      {canFullscreen && (
+      {!isHome && canFullscreen && (
         <button
           type="button"
           className={`hideable ${styles.btn}`}
