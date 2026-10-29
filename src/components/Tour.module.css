@@ -30,8 +30,7 @@
 .rooms {
   position: fixed;
   bottom: var(--inset-bottom);
-  left: 50%;
-  translate: -50% 0;
+  right: calc(var(--inset-x) + 4 * var(--btn-icon-size) + 3 * 12px + 28px);
   z-index: 15;
   display: flex;
   align-items: center;
@@ -83,13 +82,15 @@
   fill: currentColor;
 }
 
-/* Tabs viewport: exactly 603px matching Frame 51.svg so only 3 full pills and ~0.70 of 4th pill is visible */
+/* Tabs viewport: exactly 603px matching Frame 51.svg so only 3 full pills and ~0.70 of 4th pill is visible with NO borders */
 .trackContainer {
   width: 603px;
   max-width: calc(100vw - 120px);
   height: 42px;
   overflow: hidden;
   border-radius: 21px;
+  border: none !important;
+  outline: none !important;
   flex: none;
   display: flex;
   position: relative;
@@ -118,18 +119,19 @@
   display: none;
 }
 
-/* Luxury Pills matching Frame 51.svg & reference image: 159x42 rounded pills */
+/* Luxury Pills matching Frame 51.svg & reference image: 159x42 rounded pills without border */
 .pill {
   flex: 0 0 159px;
   width: 159px;
   height: 42px;
   border-radius: 21px;
-  border: 1px solid rgba(197, 162, 98, 0.3);
-  /* Darkish default state matching Frame 51.svg and left pill in user image */
-  background: rgba(37, 34, 28, 0.92);
+  border: none !important;
+  outline: none !important;
+  /* Darkish default state matching Frame 51.svg (#C5A262 0.42 + black 0.77 = #37312c) */
+  background: #37312c !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: #FEF3CA;
+  color: #FEF3CA !important;
   font-family: var(--font-body);
   font-weight: 500;
   font-size: 0.82rem;
@@ -140,32 +142,38 @@
   justify-content: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   padding: 0 12px;
 }
 
-/* Lightish & darkish toggle effect on hover and active state matching right pill in user image */
+/* Lightish & darkish toggle effect on hover and active state (#988b6f) matching reference image */
 .pill:hover {
-  background: linear-gradient(180deg, #96846a 0%, #7d6c54 100%);
-  border-color: #FEF3CA;
-  color: #FEF3CA;
-  box-shadow: 0 0 16px rgba(150, 132, 106, 0.5);
+  background: #988b6f !important;
+  color: #FEF3CA !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
   transform: translateY(-1px);
 }
 
+.pillActive,
 .pill[aria-selected="true"] {
-  background: linear-gradient(180deg, #96846a 0%, #7d6c54 100%);
-  border-color: #FEF3CA;
-  color: #FEF3CA;
-  font-weight: 600;
-  box-shadow: 0 0 18px rgba(150, 132, 106, 0.6);
+  background: #988b6f !important;
+  color: #FEF3CA !important;
+  font-weight: 600 !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
   transform: translateY(-1px);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .rooms {
-    bottom: calc(var(--inset-bottom) + 52px);
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    bottom: calc(var(--inset-bottom) + 56px);
     gap: 8px;
   }
 
