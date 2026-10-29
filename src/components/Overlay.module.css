@@ -28,10 +28,10 @@
 }
 
 .btn:hover {
-  background-color: #FFF1CF !important;
-  border-color: #cfa760 !important;
+  background-color: #FEF3CA !important;
+  border-color: #FEF3CA !important;
   color: #000000 !important;
-  box-shadow: 0 0 18px rgba(207, 167, 96, 0.6) !important;
+  box-shadow: none !important;
   transform: scale(1.08);
 }
 

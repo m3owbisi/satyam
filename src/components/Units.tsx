@@ -6,23 +6,24 @@ import Link from "next/link";
 import { useProject } from "@/hooks/useProject";
 import styles from "./Units.module.css";
 
-// Four grayscale panels: hovering or focusing an item expands it, displays its label,
-// and collapses labels for all other panels.
-// Only 3 BHK 1 navigates to the 360 panorama tour; others have no routing.
+// Four panels: by default, all labels (2 BHK, 3 BHK 1, 3 BHK 2, 4 BHK) are visible.
+// When hovering an item, that item expands and shows the plain image without text,
+// while the other items keep their text visible.
+// Only 3 BHK 1 routes to the 360 panorama tour.
 export default function Units() {
   const { units } = useProject();
-  // Initially, 3 BHK 1 (index 1) is active with its label visible and others collapsed.
-  // Hovering any item updates activeHoverIndex, which stays on that item.
-  const [activeHoverIndex, setActiveHoverIndex] = useState<number>(1);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
     <>
       <h1 className="sr-only">{units.title}</h1>
-      <div className={styles.units}>
+      <div className={styles.units} onMouseLeave={() => setHoveredIndex(null)}>
         {units.items.map((u, i) => {
-          const isCurrentActive = activeHoverIndex === i;
-          const isLabelVisible = isCurrentActive;
-          const isExpanded = isCurrentActive;
+          const isHovered = hoveredIndex === i;
+          // By default (or for non-hovered items when another is hovered), label is visible.
+          // On the hovered item, label is hidden to show the plain image.
+          const isLabelVisible = !isHovered;
+          const isExpanded = isHovered;
 
           const content = (
             <>
@@ -35,7 +36,7 @@ export default function Units() {
                 priority={i <= 1}
               />
               <span
-                className={`${styles.label} ${isLabelVisible ? styles.labelVisible : styles.labelCollapsed}`}
+                className={`${styles.label} ${isLabelVisible ? styles.labelVisible : styles.labelHidden}`}
               >
                 {u.label}
               </span>
@@ -49,8 +50,8 @@ export default function Units() {
                 href={u.href}
                 className={`${styles.unit} ${isExpanded ? styles.unitExpanded : ""}`}
                 aria-label={u.label}
-                onMouseEnter={() => setActiveHoverIndex(i)}
-                onFocus={() => setActiveHoverIndex(i)}
+                onMouseEnter={() => setHoveredIndex(i)}
+                onFocus={() => setHoveredIndex(i)}
               >
                 {content}
               </Link>
@@ -62,8 +63,8 @@ export default function Units() {
               key={u.label}
               className={`${styles.unit} ${styles.disabledUnit} ${isExpanded ? styles.unitExpanded : ""}`}
               aria-label={`${u.label} (Coming Soon)`}
-              onMouseEnter={() => setActiveHoverIndex(i)}
-              onFocus={() => setActiveHoverIndex(i)}
+              onMouseEnter={() => setHoveredIndex(i)}
+              onFocus={() => setHoveredIndex(i)}
             >
               {content}
             </div>

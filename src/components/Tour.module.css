@@ -30,13 +30,14 @@
 .rooms {
   position: fixed;
   bottom: var(--inset-bottom);
-  right: calc(var(--inset-x) + 4 * var(--btn-icon-size) + 3 * 12px + 28px);
+  left: calc(50% + 0.5px);
+  translate: -50% 0;
   z-index: 15;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: clamp(10px, 0.8vw, 15px);
   width: fit-content;
-  max-width: calc(100vw - 2 * var(--inset-x));
+  max-width: calc(100vw - 20px);
 }
 
 .arrow {
@@ -47,21 +48,23 @@
   width: var(--btn-icon-size);
   height: var(--btn-icon-size);
   padding: 0;
+  box-sizing: border-box;
   border-radius: 50%;
   border: 1.2px solid #FEF3CA;
-  background: rgba(18, 16, 12, 0.65);
+  background: rgba(197, 162, 98, 0.15);
+  background-color: rgba(18, 16, 12, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #FEF3CA;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
 }
 
 .arrow:hover {
-  background-color: #FFF1CF !important;
-  border-color: #cfa760 !important;
+  background-color: #FEF3CA !important;
+  border-color: #FEF3CA !important;
   color: #000000 !important;
-  box-shadow: 0 0 18px rgba(207, 167, 96, 0.6) !important;
+  box-shadow: none !important;
   transform: scale(1.08);
 }
 
@@ -70,8 +73,8 @@
 }
 
 .arrow svg {
-  width: 52%;
-  height: 52%;
+  width: 85%;
+  height: 85%;
   display: block;
   fill: currentColor;
   color: inherit;
@@ -82,32 +85,36 @@
   fill: currentColor;
 }
 
-/* Tabs viewport: exactly 603px matching Frame 51.svg so only 3 full pills and ~0.70 of 4th pill is visible with NO borders */
+/* Tabs viewport: scaled proportionally with buttons, max 603px */
 .trackContainer {
-  width: 603px;
-  max-width: calc(100vw - 120px);
-  height: 42px;
+  width: clamp(480px, 31.4vw, 603px);
+  max-width: calc(100vw - 110px);
+  height: var(--btn-icon-size);
   overflow: hidden;
-  border-radius: 21px;
+  border-radius: 999px;
   border: none !important;
   outline: none !important;
+  box-shadow: none !important;
   flex: none;
   display: flex;
   position: relative;
 }
 
+/* Frame 47: auto layout flex-direction row, gap 7px */
 .track {
   display: flex;
-  gap: 7px;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: clamp(5px, 0.36vw, 7px);
   width: 100%;
-  height: 100%;
+  height: var(--btn-icon-size);
   overflow-x: auto;
   scrollbar-width: none;
   scroll-behavior: smooth;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  padding: 0;
   margin: 0;
 }
 
@@ -119,66 +126,66 @@
   display: none;
 }
 
-/* Luxury Pills matching Frame 51.svg & reference image: 159x42 rounded pills without border */
+/* Component 36-41: scaled down proportionally with buttons */
+/* Default state: #000000 @ 77% with #FEF3CA @ 100% text */
 .pill {
-  flex: 0 0 159px;
-  width: 159px;
-  height: 42px;
-  border-radius: 21px;
+  flex: 0 0 auto;
+  min-width: clamp(126px, 8.3vw, 159px);
+  width: auto;
+  height: var(--btn-icon-size);
+  border-radius: 999px;
   border: none !important;
   outline: none !important;
-  /* Darkish default state matching Frame 51.svg (#C5A262 0.42 + black 0.77 = #37312c) */
-  background: #37312c !important;
+  box-shadow: none !important;
+  background: rgba(0, 0, 0, 0.77) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #FEF3CA !important;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(13px, 0.94vw, 16px);
+  line-height: var(--btn-icon-size);
+  text-align: center;
   text-transform: uppercase;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  padding: 0 12px;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  padding: 0 clamp(12px, 1vw, 20px);
 }
 
-/* Lightish & darkish toggle effect on hover and active state (#988b6f) matching reference image */
+/* Hover and active state: #C5A262 @ 42% fill with #FEF3CA text, no glow */
 .pill:hover {
-  background: #988b6f !important;
+  background: rgba(197, 162, 98, 0.42) !important;
   color: #FEF3CA !important;
   border: none !important;
   outline: none !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  box-shadow: none !important;
   transform: translateY(-1px);
 }
 
 .pillActive,
 .pill[aria-selected="true"] {
-  background: #988b6f !important;
+  background: rgba(197, 162, 98, 0.42) !important;
   color: #FEF3CA !important;
   font-weight: 600 !important;
   border: none !important;
   outline: none !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: none !important;
   transform: translateY(-1px);
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
   .rooms {
-    left: 50%;
-    right: auto;
-    translate: -50% 0;
-    bottom: calc(var(--inset-bottom) + 56px);
+    bottom: calc(var(--inset-bottom) + 52px);
     gap: 8px;
   }
 
   .trackContainer {
-    width: min(603px, calc(100vw - 110px));
+    width: min(603px, calc(100vw - 90px));
   }
 }
 

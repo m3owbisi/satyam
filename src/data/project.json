@@ -119,18 +119,6 @@
         "label": "LIVING BALCONY",
         "sceneId": "4-balcony",
         "image": "Balcony.jpg"
-      },
-      {
-        "id": "master-bedroom-balcony",
-        "label": "MASTER BEDROOM BALCONY",
-        "sceneId": "5-master-bedroom-balcony",
-        "image": "Master Bedroom Balcony.jpg"
-      },
-      {
-        "id": "bedroom-balcony",
-        "label": "BEDROOM BALCONY",
-        "sceneId": "6-bedrooms-balcony",
-        "image": "Bedrooms Balcony.jpg"
       }
     ]
   }

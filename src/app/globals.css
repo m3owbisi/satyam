@@ -8,7 +8,7 @@
   --inset-top: clamp(20px, 4.2vw, 81px);
   --inset-bottom: clamp(20px, 2.9vw, 56px);
   --logo-w: clamp(150px, 14.2vw, 273px);
-  --btn-icon-size: clamp(34px, 2.2vw, 42px);
+  --btn-icon-size: clamp(38px, 2.3vw, 42px);
 }
 
 *,
