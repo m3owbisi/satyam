@@ -44,3 +44,16 @@
   height: 52%;
   transition: stroke 0.25s ease, fill 0.25s ease;
 }
+
+@media (max-height: 520px), (max-width: 920px) and (orientation: landscape) {
+  .overlay {
+    bottom: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+
+  .btn {
+    width: 34px;
+    height: 34px;
+  }
+}

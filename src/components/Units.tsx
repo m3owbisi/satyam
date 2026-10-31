@@ -52,6 +52,7 @@ export default function Units() {
                 aria-label={u.label}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onFocus={() => setHoveredIndex(i)}
+                onTouchStart={() => setHoveredIndex(i)}
               >
                 {content}
               </Link>
@@ -65,6 +66,7 @@ export default function Units() {
               aria-label={`${u.label} (Coming Soon)`}
               onMouseEnter={() => setHoveredIndex(i)}
               onFocus={() => setHoveredIndex(i)}
+              onTouchStart={() => setHoveredIndex(i)}
             >
               {content}
             </div>

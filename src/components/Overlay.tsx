@@ -52,7 +52,18 @@ export default function Overlay() {
     <div className={`enter-up d3 ${styles.overlay}`}>
       {!isHome && (
         <>
-          <button type="button" className={`hideable ${styles.btn}`} aria-label="Back" onClick={() => router.back()}>
+          <button
+            type="button"
+            className={`hideable ${styles.btn}`}
+            aria-label="Back"
+            onClick={() => {
+              if (window.history.length > 1) {
+                router.back();
+              } else {
+                router.push(pathname === "/living-room" || pathname.startsWith("/tour") ? "/experience" : "/");
+              }
+            }}
+          >
             <Icon><path d="M19 12H5M12 19l-7-7 7-7" strokeWidth="2" /></Icon>
           </button>
           <Link href="/" className={`hideable ${styles.btn}`} aria-label="Home">

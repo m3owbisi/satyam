@@ -88,6 +88,17 @@
       pinFirstLevel: true
     });
 
+    view.addEventListener('change', function() {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: 'MARZIPANO_VIEW_CHANGED',
+            yaw: view.yaw()
+          }, '*');
+        }
+      } catch (err) {}
+    });
+
     // Create link hotspots.
     data.linkHotspots.forEach(function(hotspot) {
       var element = createLinkHotspotElement(hotspot);

@@ -67,10 +67,22 @@
     "defaultSceneId": "0-living",
     "rooms": [
       {
+        "id": "foyer",
+        "label": "FOYER",
+        "sceneId": "8-foyer",
+        "image": "Foyer.jpg"
+      },
+      {
         "id": "living-room",
         "label": "LIVING ROOM",
         "sceneId": "0-living",
         "image": "Living.jpg"
+      },
+      {
+        "id": "dining",
+        "label": "DINING",
+        "sceneId": "9-dining",
+        "image": "Dining.jpg"
       },
       {
         "id": "kitchen",
@@ -79,10 +91,22 @@
         "image": "Kitchen.jpg"
       },
       {
+        "id": "living-balcony",
+        "label": "BALCONY",
+        "sceneId": "4-balcony",
+        "image": "Balcony.jpg"
+      },
+      {
         "id": "bedroom-1",
         "label": "BEDROOM 1",
         "sceneId": "1-master-bedroom-",
         "image": "master Bedroom .jpg"
+      },
+      {
+        "id": "walk-in-wardrobe",
+        "label": "WALK IN WARDROBE",
+        "sceneId": "7-master-wiw",
+        "image": "Master WIW.jpg"
       },
       {
         "id": "bedroom-2",
@@ -97,28 +121,10 @@
         "image": "Master Bedroom 02.jpg"
       },
       {
-        "id": "walk-in-wardrobe",
-        "label": "WALK IN WARDROBE",
-        "sceneId": "7-master-wiw",
-        "image": "Master WIW.jpg"
-      },
-      {
-        "id": "foyer",
-        "label": "FOYER",
-        "sceneId": "8-foyer",
-        "image": "Foyer.jpg"
-      },
-      {
-        "id": "dining",
-        "label": "DINING",
-        "sceneId": "9-dining",
-        "image": "Dining.jpg"
-      },
-      {
-        "id": "living-balcony",
-        "label": "BALCONY",
-        "sceneId": "4-balcony",
-        "image": "Balcony.jpg"
+        "id": "washroom",
+        "label": "WASHROOM",
+        "sceneId": "4-common-washroom",
+        "image": "Common Washroom.jpg"
       }
     ]
   }
