@@ -160,7 +160,7 @@ export default function Tour() {
       <div className={`enter-fade ${styles.scene}`}>
         <iframe
           ref={iframeRef}
-          src="/project-title/index.html"
+          src="/project-title"
           title="One Crest 360 Virtual Tour"
           className={styles.panoFrame}
           allow="fullscreen; accelerometer; gyroscope; magnetometer"
