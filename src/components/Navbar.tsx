@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { useProject } from "@/hooks/useProject";
 import styles from "./Navbar.module.css";
 
@@ -8,9 +7,9 @@ export default function Navbar() {
   const { brand } = useProject();
   return (
     <header className={styles.navbar}>
-      <Link href="/" className={`enter-down d1 ${styles.logo}`}>
+      <a href="./" className={`enter-down d1 ${styles.logo}`}>
         <Image src={brand.logo.src} alt={brand.logo.alt} width={brand.logo.width} height={brand.logo.height} priority />
-      </Link>
+      </a>
     </header>
   );
 }

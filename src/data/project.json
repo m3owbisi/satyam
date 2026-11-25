@@ -3,7 +3,7 @@
     "name": "Satyam",
     "property": "One Crest",
     "logo": {
-      "src": "/images/logo.png",
+      "src": "images/logo.png",
       "alt": "One Crest",
       "width": 820,
       "height": 175
@@ -11,7 +11,7 @@
   },
   "hero": {
     "image": {
-      "src": "/images/hero.jpg",
+      "src": "images/hero.webp",
       "alt": "A woman in a champagne gown seated on a tan leather sofa in a dark marble living room, with a night city skyline behind her"
     },
     "headline": [
@@ -21,7 +21,7 @@
     "body": "An unparalleled living experience shaped by texture, artistry and unmistakable flair where every creation is made to feel tailored, bold, refined and unforgettable. ONE CREST brings this spirit into its most important lifestyle spaces.",
     "cta": {
       "label": "EXPERIENCE NOW",
-      "href": "/experience"
+      "href": "experience/"
     }
   },
   "units": {
@@ -31,16 +31,16 @@
         "label": "2 BHK",
         "hasPano": false,
         "image": {
-          "src": "/images/unit-2bhk.jpg",
+          "src": "images/unit-2bhk.jpg",
           "alt": "2 BHK living room with a marble feature wall and zebra-print rug"
         }
       },
       {
         "label": "3 BHK 1",
-        "href": "/living-room",
+        "href": "../3bhk1/",
         "hasPano": true,
         "image": {
-          "src": "/images/unit-3bhk-1.jpg",
+          "src": "images/unit-3bhk-1.jpg",
           "alt": "3 BHK living room with a sculpted gold feature wall and leopard-print sofa"
         }
       },
@@ -48,23 +48,24 @@
         "label": "3 BHK 2",
         "hasPano": false,
         "image": {
-          "src": "/images/unit-3bhk-2.jpg",
+          "src": "images/unit-3bhk-2.jpg",
           "alt": "3 BHK living room with a curved cream sofa and framed portrait"
         }
       },
       {
         "label": "4 BHK",
-        "hasPano": false,
+        "hasPano": true,
         "image": {
-          "src": "/images/unit-4bhk.jpg",
+          "src": "images/unit-4bhk.jpg",
           "alt": "4 BHK master bedroom with a tufted bench and zebra cushion"
-        }
+        },
+        "href": "../4bhk/"
       }
     ]
   },
   "tour": {
     "title": "360° Virtual Tour",
-    "defaultSceneId": "0-living",
+    "defaultSceneId": "8-foyer",
     "rooms": [
       {
         "id": "foyer",
@@ -79,34 +80,16 @@
         "image": "Living.jpg"
       },
       {
-        "id": "dining",
-        "label": "DINING",
-        "sceneId": "9-dining",
-        "image": "Dining.jpg"
-      },
-      {
         "id": "kitchen",
         "label": "KITCHEN",
         "sceneId": "10-kitchen",
         "image": "Kitchen.jpg"
       },
       {
-        "id": "living-balcony",
-        "label": "BALCONY",
-        "sceneId": "4-balcony",
-        "image": "Balcony.jpg"
-      },
-      {
         "id": "bedroom-1",
         "label": "BEDROOM 1",
         "sceneId": "1-master-bedroom-",
         "image": "master Bedroom .jpg"
-      },
-      {
-        "id": "walk-in-wardrobe",
-        "label": "WALK IN WARDROBE",
-        "sceneId": "7-master-wiw",
-        "image": "Master WIW.jpg"
       },
       {
         "id": "bedroom-2",
@@ -121,10 +104,102 @@
         "image": "Master Bedroom 02.jpg"
       },
       {
-        "id": "washroom",
-        "label": "WASHROOM",
-        "sceneId": "4-common-washroom",
+        "id": "walk-in-wardrobe",
+        "label": "WALK IN WARDROBE",
+        "sceneId": "7-master-wiw",
+        "image": "Master WIW.jpg"
+      },
+      {
+        "id": "dining",
+        "label": "DINING",
+        "sceneId": "9-dining",
+        "image": "Dining.jpg"
+      },
+      {
+        "id": "living-balcony",
+        "label": "LIVING BALCONY",
+        "sceneId": "4-balcony",
+        "image": "Balcony.jpg"
+      },
+      {
+        "id": "common-washroom",
+        "label": "COMMON WASHROOM",
+        "sceneId": "0-common-washroom",
         "image": "Common Washroom.jpg"
+      }
+    ],
+    "src": "project-title/index.html"
+  },
+  "tour4bhk": {
+    "title": "4 BHK 360° Virtual Tour",
+    "src": "tour-4bhk/index.html",
+    "defaultSceneId": "1-living-room",
+    "rooms": [
+      {
+        "id": "living-room",
+        "label": "LIVING ROOM",
+        "sceneId": "1-living-room",
+        "image": ""
+      },
+      {
+        "id": "dining-room",
+        "label": "DINING ROOM",
+        "sceneId": "0-dining-room",
+        "image": ""
+      },
+      {
+        "id": "kitchen",
+        "label": "KITCHEN",
+        "sceneId": "3-kitchen",
+        "image": ""
+      },
+      {
+        "id": "living-balcony",
+        "label": "LIVING BALCONY",
+        "sceneId": "2-living-balcony",
+        "image": ""
+      },
+      {
+        "id": "master-bedroom-01",
+        "label": "MASTER BEDROOM 01",
+        "sceneId": "4-master-bedroom-01",
+        "image": ""
+      },
+      {
+        "id": "master-bedroom-02",
+        "label": "MASTER BEDROOM 02",
+        "sceneId": "10-master-bedroom-02",
+        "image": ""
+      },
+      {
+        "id": "bedrooms-balcony",
+        "label": "BEDROOMS BALCONY",
+        "sceneId": "8-bedrooms-balcony",
+        "image": ""
+      },
+      {
+        "id": "bedroom-03",
+        "label": "BEDROOM 03",
+        "sceneId": "11-bedroom03",
+        "image": ""
+      },
+      {
+        "id": "bedroom-04",
+        "label": "BEDROOM 04",
+        "sceneId": "9-bedroom-04",
+        "image": ""
+      },
+      {
+        "id": "bedroom-04-balcony",
+        "label": "BEDROOM 04 BALCONY",
+        "sceneId": "7-bedroom-04-balcony",
+        "image": ""
+      },
+      {
+        "id": "common-washroom",
+        "label": "COMMON WASHROOM",
+        "sceneId": "13-common-washroom",
+        "image": ""
       }
     ]
   }

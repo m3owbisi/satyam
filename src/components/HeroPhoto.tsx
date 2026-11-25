@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import styles from "./HeroSection.module.css";
@@ -9,6 +9,7 @@ const spring = { stiffness: 50, damping: 18, mass: 0.6 };
 
 // Drifts a few pixels against the pointer on mouse devices only; the settle-in zoom is CSS so reduced motion needs no JS.
 export default function HeroPhoto({ src, alt }: { src: string; alt: string }) {
+  const [loaded, setLoaded] = useState(false);
   const reduce = useReducedMotion();
   const x = useSpring(0, spring);
   const y = useSpring(0, spring);
@@ -25,7 +26,15 @@ export default function HeroPhoto({ src, alt }: { src: string; alt: string }) {
 
   return (
     <motion.div className={styles.parallax} style={reduce ? undefined : { x, y }}>
-      <Image className={styles.photo} src={src} alt={alt} fill priority sizes="100vw" />
+      <Image
+        className={`${styles.photo} ${loaded ? styles.photoLoaded : ""}`}
+        src={src}
+        alt={alt}
+        fill
+        priority
+        sizes="100vw"
+        onLoad={() => setLoaded(true)}
+      />
     </motion.div>
   );
 }

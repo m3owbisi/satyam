@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import styles from "./Overlay.module.css";
 
 const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -15,10 +13,7 @@ function Icon({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function Overlay() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const isHome = pathname === "/";
+export default function Overlay({ isHome = false }: { isHome?: boolean }) {
   const [canFullscreen, setCanFullscreen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [viewOff, setViewOff] = useState(false);
@@ -35,7 +30,7 @@ export default function Overlay() {
   useEffect(() => {
     setViewOff(false);
     document.documentElement.removeAttribute("data-ui-hidden");
-  }, [pathname]);
+  }, []);
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -52,23 +47,12 @@ export default function Overlay() {
     <div className={`enter-up d3 ${styles.overlay}`}>
       {!isHome && (
         <>
-          <button
-            type="button"
-            className={`hideable ${styles.btn}`}
-            aria-label="Back"
-            onClick={() => {
-              if (window.history.length > 1) {
-                router.back();
-              } else {
-                router.push(pathname === "/living-room" || pathname.startsWith("/tour") ? "/experience" : "/");
-              }
-            }}
-          >
+          <button type="button" className={`hideable ${styles.btn}`} aria-label="Back" onClick={() => window.history.back()}>
             <Icon><path d="M19 12H5M12 19l-7-7 7-7" strokeWidth="2" /></Icon>
           </button>
-          <Link href="/" className={`hideable ${styles.btn}`} aria-label="Home">
+          <a href="./" className={`hideable ${styles.btn}`} aria-label="Home">
             <Icon><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" /></Icon>
-          </Link>
+          </a>
         </>
       )}
       {!isHome && canFullscreen && (

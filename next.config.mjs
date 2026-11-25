@@ -1,12 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
-  productionBrowserSourceMaps: false,
-  poweredByHeader: false,
-  images: {
-    unoptimized: true,
-  },
-  allowedDevOrigins: ["192.168.0.138", "localhost:3000"],
+  output: 'export',
+  // Directory indexes work on conventional hosts without route rewrites.
+  trailingSlash: true,
+  // Serve bundled originals; a static host has no Next.js image optimizer.
+  images: { unoptimized: true },
+  // Resolve runtime chunks against each exported document's portable base URL.
+  assetPrefix: '.',
+  turbopack: { root: process.cwd() },
 };
 
 export default nextConfig;

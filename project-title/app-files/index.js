@@ -148,13 +148,15 @@
   // Set handler for scene switch.
   scenes.forEach(function(scene) {
     var el = document.querySelector('#sceneList .scene[data-id="' + scene.data.id + '"]');
-    el.addEventListener('click', function() {
-      switchScene(scene);
-      // On mobile, hide scene list after selecting a scene.
-      if (document.body.classList.contains('mobile')) {
-        hideSceneList();
-      }
-    });
+    if (el) {
+      el.addEventListener('click', function() {
+        switchScene(scene);
+        // On mobile, hide scene list after selecting a scene.
+        if (document.body.classList.contains('mobile')) {
+          hideSceneList();
+        }
+      });
+    }
   });
 
   // DOM elements for view controls.
@@ -189,6 +191,15 @@
     startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'MARZIPANO_SCENE_CHANGED',
+          sceneId: scene.data.id,
+          sceneName: scene.data.name
+        }, '*');
+      }
+    } catch (err) {}
   }
 
   function updateSceneName(scene) {
@@ -386,7 +397,17 @@
     return null;
   }
 
-  // Display the initial scene.
-  switchScene(scenes[0]);
+  // Display the foyer on entry, falling back to the first scene if the export omits it.
+  switchScene(findSceneById(data.defaultSceneId) || scenes[0]);
+
+  window.addEventListener('message', function(event) {
+    if (!event || !event.data) return;
+    if (event.data.type === 'MARZIPANO_SWITCH_SCENE' && event.data.sceneId) {
+      var targetScene = findSceneById(event.data.sceneId);
+      if (targetScene) {
+        switchScene(targetScene);
+      }
+    }
+  });
 
 })();

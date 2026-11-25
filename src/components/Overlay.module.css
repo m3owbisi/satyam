@@ -45,15 +45,18 @@
   transition: stroke 0.25s ease, fill 0.25s ease;
 }
 
-@media (max-height: 520px), (max-width: 920px) and (orientation: landscape) {
+@media (max-width: 1024px) and (orientation: landscape) and (max-height: 500px) {
   .overlay {
-    bottom: 12px;
+    --btn-icon-size: 25.5px;
     right: 12px;
-    gap: 6px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    gap: 4px;
   }
+}
 
-  .btn {
-    width: 34px;
-    height: 34px;
+@media (max-width: 600px) and (orientation: landscape) and (max-height: 500px) {
+  .overlay {
+    --btn-icon-size: 22.1px;
+    right: 8px;
   }
 }

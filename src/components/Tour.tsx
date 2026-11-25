@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useProject } from "@/hooks/useProject";
+import CompanyCredit from "./CompanyCredit";
 import styles from "./Tour.module.css";
-
-import Compass from "./Compass";
 
 // Inward-pointing arrow towards the right (pointing AT tabs from the left) - from Untitled (1)/icons.svg
 const ArrowPointingRight = () => (
@@ -30,12 +29,10 @@ const ArrowPointingLeft = () => (
   </svg>
 );
 
-export default function Tour() {
-  const { tour } = useProject();
+export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour4bhk" }) {
+  const tour = useProject()[tourKey];
   const defaultScene = tour.defaultSceneId || "0-living";
   const [activeSceneId, setActiveSceneId] = useState(defaultScene);
-  const activeSceneRef = useRef(defaultScene);
-  activeSceneRef.current = activeSceneId;
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -47,7 +44,6 @@ export default function Tour() {
   // Switch scene in the Marzipano iframe
   const selectScene = useCallback((sceneId: string) => {
     setActiveSceneId(sceneId);
-    activeSceneRef.current = sceneId;
     if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         {
@@ -64,7 +60,6 @@ export default function Tour() {
     const handleMessage = (e: MessageEvent) => {
       if (e.data && e.data.type === "MARZIPANO_SCENE_CHANGED" && e.data.sceneId) {
         setActiveSceneId(e.data.sceneId);
-        activeSceneRef.current = e.data.sceneId;
       }
     };
     window.addEventListener("message", handleMessage);
@@ -81,16 +76,14 @@ export default function Tour() {
 
   // Arrow button handlers: clicking right arrow advances to next room and selects it
   const goToNextRoom = () => {
-    const currentId = activeSceneRef.current;
-    const currentIndex = tour.rooms.findIndex((r) => r.sceneId === currentId);
-    const nextIndex = currentIndex >= 0 && currentIndex < tour.rooms.length - 1 ? currentIndex + 1 : 0;
+    const currentIndex = tour.rooms.findIndex((r) => r.sceneId === activeSceneId);
+    const nextIndex = currentIndex < tour.rooms.length - 1 ? currentIndex + 1 : 0;
     selectScene(tour.rooms[nextIndex].sceneId);
   };
 
   // Clicking left arrow moves to previous room and selects it
   const goToPrevRoom = () => {
-    const currentId = activeSceneRef.current;
-    const currentIndex = tour.rooms.findIndex((r) => r.sceneId === currentId);
+    const currentIndex = tour.rooms.findIndex((r) => r.sceneId === activeSceneId);
     const prevIndex = currentIndex > 0 ? currentIndex - 1 : tour.rooms.length - 1;
     selectScene(tour.rooms[prevIndex].sceneId);
   };
@@ -118,33 +111,6 @@ export default function Tour() {
     isDragging.current = false;
   };
 
-  // Touch drag handlers for mobile phones and tablets
-  const onTouchStart = (e: React.TouchEvent) => {
-    if (!trackRef.current) return;
-    isDragging.current = true;
-    hasDragged.current = false;
-    startX.current = e.touches[0].pageX - trackRef.current.offsetLeft;
-    scrollLeftStart.current = trackRef.current.scrollLeft;
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging.current || !trackRef.current) return;
-    const x = e.touches[0].pageX - trackRef.current.offsetLeft;
-    const distance = (x - startX.current) * 1.2;
-    if (Math.abs(distance) > 6) {
-      hasDragged.current = true;
-    }
-    trackRef.current.scrollLeft = scrollLeftStart.current - distance;
-  };
-
-  const onTouchEnd = () => {
-    isDragging.current = false;
-    // Keep hasDragged accurate so taps on pills immediately trigger room selection
-    setTimeout(() => {
-      hasDragged.current = false;
-    }, 40);
-  };
-
   // Wheel horizontal scroll - ONLY scrolls track without switching rooms
   const onWheel = (e: React.WheelEvent) => {
     if (trackRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -160,27 +126,13 @@ export default function Tour() {
       <div className={`enter-fade ${styles.scene}`}>
         <iframe
           ref={iframeRef}
-          src="/project-title"
-          title="One Crest 360 Virtual Tour"
+          src={tour.src}
+          title={`One Crest ${tour.title}`}
           className={styles.panoFrame}
           allow="fullscreen; accelerometer; gyroscope; magnetometer"
-          onLoad={() => {
-            if (iframeRef.current?.contentWindow) {
-              iframeRef.current.contentWindow.postMessage(
-                {
-                  type: "MARZIPANO_SWITCH_SCENE",
-                  sceneId: activeSceneRef.current,
-                },
-                "*"
-              );
-            }
-          }}
         />
         <div className={styles.vignette} aria-hidden="true" />
       </div>
-
-      {/* Real-Time Architectural / Vastu Compass */}
-      <Compass />
 
       {/* Luxury Room Navigation Tabs Bar */}
       <div className={`hideable enter-up d1 ${styles.rooms}`}>
@@ -205,9 +157,6 @@ export default function Tour() {
             onMouseMove={onMouseMove}
             onMouseUp={onMouseUp}
             onMouseLeave={onMouseUp}
-            onTouchStart={onTouchStart}
-            onTouchMove={onTouchMove}
-            onTouchEnd={onTouchEnd}
             onWheel={onWheel}
           >
             {tour.rooms.map((room) => {
@@ -242,6 +191,8 @@ export default function Tour() {
           <ArrowPointingLeft />
         </button>
       </div>
+
+      <CompanyCredit />
     </>
   );
 }

@@ -31,7 +31,16 @@ export interface RoomItem {
   image: string;
 }
 
+export interface TourConfig {
+  title: string;
+  /** Marzipano viewer page, relative to the release root. */
+  src: string;
+  defaultSceneId?: string;
+  rooms: RoomItem[];
+}
+
 export interface ProjectScreens {
   units: { title: string; items: Unit[] };
-  tour: { title: string; defaultSceneId?: string; rooms: RoomItem[] };
+  tour: TourConfig;
+  tour4bhk: TourConfig;
 }

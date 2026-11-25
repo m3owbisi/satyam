@@ -9,7 +9,7 @@ import styles from "./Units.module.css";
 // Four panels: by default, all labels (2 BHK, 3 BHK 1, 3 BHK 2, 4 BHK) are visible.
 // When hovering an item, that item expands and shows the plain image without text,
 // while the other items keep their text visible.
-// Only 3 BHK 1 routes to the 360 panorama tour.
+// 3 BHK 1 and 4 BHK route to their 360 panorama tours.
 export default function Units() {
   const { units } = useProject();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -52,7 +52,6 @@ export default function Units() {
                 aria-label={u.label}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onFocus={() => setHoveredIndex(i)}
-                onTouchStart={() => setHoveredIndex(i)}
               >
                 {content}
               </Link>
@@ -66,7 +65,6 @@ export default function Units() {
               aria-label={`${u.label} (Coming Soon)`}
               onMouseEnter={() => setHoveredIndex(i)}
               onFocus={() => setHoveredIndex(i)}
-              onTouchStart={() => setHoveredIndex(i)}
             >
               {content}
             </div>

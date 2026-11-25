@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-living",
-      "name": "Living",
+      "name": "LIVING ROOM",
       "levels": [
         {
           "tileSize": 256,
@@ -70,7 +70,7 @@ var APP_DATA = {
     },
     {
       "id": "1-master-bedroom-",
-      "name": "master Bedroom ",
+      "name": "BEDROOM 1",
       "levels": [
         {
           "tileSize": 256,
@@ -101,7 +101,7 @@ var APP_DATA = {
           "yaw": -0.7466418765961436,
           "pitch": 0.1148653305926004,
           "rotation": 0,
-          "target": "5-master-bedroom-balcony"
+          "target": "4-balcony"
         },
         {
           "yaw": -2.4297167587653146,
@@ -126,7 +126,7 @@ var APP_DATA = {
     },
     {
       "id": "2-bedroom-02",
-      "name": "Bedroom 02",
+      "name": "BEDROOM 2",
       "levels": [
         {
           "tileSize": 256,
@@ -157,7 +157,7 @@ var APP_DATA = {
           "yaw": 0.6645039591267192,
           "pitch": 0.38761513984610474,
           "rotation": 11.780972450961727,
-          "target": "6-bedrooms-balcony"
+          "target": "4-balcony"
         },
         {
           "yaw": -2.4062836203977334,
@@ -170,13 +170,19 @@ var APP_DATA = {
           "pitch": 0.22323650563206598,
           "rotation": 5.497787143782138,
           "target": "9-dining"
+        },
+        {
+          "yaw": -2.6505532145188937,
+          "pitch": 0.23758866415769653,
+          "rotation": 0,
+          "target": "0-common-washroom"
         }
       ],
       "infoHotspots": []
     },
     {
       "id": "3-master-bedroom-02",
-      "name": "Master Bedroom 02",
+      "name": "BEDROOM 3",
       "levels": [
         {
           "tileSize": 256,
@@ -207,7 +213,7 @@ var APP_DATA = {
           "yaw": 0.7909665057535236,
           "pitch": 0.2980731050378438,
           "rotation": 0,
-          "target": "6-bedrooms-balcony"
+          "target": "4-balcony"
         },
         {
           "yaw": 2.427950369034579,
@@ -220,13 +226,19 @@ var APP_DATA = {
           "pitch": 0.25166269931008145,
           "rotation": 5.497787143782138,
           "target": "0-living"
+        },
+        {
+          "yaw": -3.13852318989996,
+          "pitch": 0.32228707924487665,
+          "rotation": 0,
+          "target": "1-master-bedroom-02-washroom"
         }
       ],
       "infoHotspots": []
     },
     {
       "id": "4-balcony",
-      "name": "Balcony",
+      "name": "BALCONY",
       "levels": [
         {
           "tileSize": 256,
@@ -263,90 +275,8 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "5-master-bedroom-balcony",
-      "name": "Master Bedroom Balcony",
-      "levels": [
-        {
-          "tileSize": 256,
-          "size": 256,
-          "fallbackOnly": true
-        },
-        {
-          "tileSize": 512,
-          "size": 512
-        },
-        {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
-        }
-      ],
-      "faceSize": 1500,
-      "initialViewParameters": {
-        "pitch": 0,
-        "yaw": 0,
-        "fov": 1.5707963267948966
-      },
-      "linkHotspots": [
-        {
-          "yaw": 1.3229904020972114,
-          "pitch": 0.523997393128889,
-          "rotation": 0,
-          "target": "1-master-bedroom-"
-        }
-      ],
-      "infoHotspots": []
-    },
-    {
-      "id": "6-bedrooms-balcony",
-      "name": "Bedrooms Balcony",
-      "levels": [
-        {
-          "tileSize": 256,
-          "size": 256,
-          "fallbackOnly": true
-        },
-        {
-          "tileSize": 512,
-          "size": 512
-        },
-        {
-          "tileSize": 512,
-          "size": 1024
-        },
-        {
-          "tileSize": 512,
-          "size": 2048
-        }
-      ],
-      "faceSize": 1500,
-      "initialViewParameters": {
-        "pitch": 0,
-        "yaw": 0,
-        "fov": 1.5707963267948966
-      },
-      "linkHotspots": [
-        {
-          "yaw": -1.6748209833830572,
-          "pitch": 0.45209730070446064,
-          "rotation": 0,
-          "target": "2-bedroom-02"
-        },
-        {
-          "yaw": -0.6614434846736845,
-          "pitch": 0.043954592890800726,
-          "rotation": 4.71238898038469,
-          "target": "3-master-bedroom-02"
-        }
-      ],
-      "infoHotspots": []
-    },
-    {
       "id": "7-master-wiw",
-      "name": "Master WIW",
+      "name": "WALK IN WARDROBE",
       "levels": [
         {
           "tileSize": 256,
@@ -378,13 +308,19 @@ var APP_DATA = {
           "pitch": 0.13895383021659846,
           "rotation": 1.5707963267948966,
           "target": "1-master-bedroom-"
+        },
+        {
+          "yaw": 0.4733387020897659,
+          "pitch": 0.19448422665538168,
+          "rotation": 0,
+          "target": "2-master-bedroom-washroom"
         }
       ],
       "infoHotspots": []
     },
     {
       "id": "8-foyer",
-      "name": "Foyer",
+      "name": "FOYER",
       "levels": [
         {
           "tileSize": 256,
@@ -428,7 +364,7 @@ var APP_DATA = {
     },
     {
       "id": "9-dining",
-      "name": "Dining",
+      "name": "DINING",
       "levels": [
         {
           "tileSize": 256,
@@ -468,12 +404,6 @@ var APP_DATA = {
           "target": "8-foyer"
         },
         {
-          "yaw": 0.22112484386299336,
-          "pitch": 0.2683988249921434,
-          "rotation": 3.141592653589793,
-          "target": "9-dining"
-        },
-        {
           "yaw": 1.2778542501337213,
           "pitch": 0.5345243197282734,
           "rotation": 0.7853981633974483,
@@ -496,7 +426,7 @@ var APP_DATA = {
     },
     {
       "id": "10-kitchen",
-      "name": "Kitchen",
+      "name": "KITCHEN",
       "levels": [
         {
           "tileSize": 256,
@@ -552,6 +482,126 @@ var APP_DATA = {
           "pitch": 0.027720818138961434,
           "rotation": 0.7853981633974483,
           "target": "3-master-bedroom-02"
+        },
+        {
+          "yaw": -2.203675373722062,
+          "pitch": 0.22722630422345347,
+          "rotation": 4.71238898038469,
+          "target": "0-common-washroom"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "0-common-washroom",
+      "name": "COMMON WASHROOM",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        },
+        {
+          "tileSize": 512,
+          "size": 2048
+        }
+      ],
+      "faceSize": 1500,
+      "initialViewParameters": {
+        "pitch": 0,
+        "yaw": 0,
+        "fov": 1.5707963267948966
+      },
+      "linkHotspots": [
+        {
+          "yaw": 1.740279370255239,
+          "pitch": 1.0762853772126029,
+          "rotation": 0,
+          "target": "0-living"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "1-master-bedroom-02-washroom",
+      "name": "MASTER BEDROOM 02 WASHROOM",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        },
+        {
+          "tileSize": 512,
+          "size": 2048
+        }
+      ],
+      "faceSize": 1500,
+      "initialViewParameters": {
+        "pitch": 0,
+        "yaw": 0,
+        "fov": 1.5707963267948966
+      },
+      "linkHotspots": [
+        {
+          "yaw": -1.9035697324411345,
+          "pitch": 1.183959298018566,
+          "rotation": 0,
+          "target": "3-master-bedroom-02"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "2-master-bedroom-washroom",
+      "name": "MASTER BEDROOM WASHROOM",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        },
+        {
+          "tileSize": 512,
+          "size": 2048
+        }
+      ],
+      "faceSize": 1500,
+      "initialViewParameters": {
+        "pitch": 0,
+        "yaw": 0,
+        "fov": 1.5707963267948966
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.069683604559465,
+          "pitch": 0.9869874008153694,
+          "rotation": 0,
+          "target": "7-master-wiw"
         }
       ],
       "infoHotspots": []
@@ -563,5 +613,6 @@ var APP_DATA = {
     "autorotateEnabled": true,
     "fullscreenButton": false,
     "viewControlButtons": false
-  }
+  },
+  "defaultSceneId": "8-foyer"
 };

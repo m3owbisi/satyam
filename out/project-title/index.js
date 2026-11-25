@@ -78,7 +78,14 @@
       { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg" });
     var geometry = new Marzipano.CubeGeometry(data.levels);
 
-    var limiter = Marzipano.RectilinearView.limit.traditional(data.faceSize, 100*Math.PI/180, 120*Math.PI/180);
+    // Explicit zoom range. The exporter's traditional() limiter derived its
+    // minimum FOV from faceSize (1500), which pinned the view near 90 degrees
+    // on wide screens and made zoom feel locked. Tiles go up to 2048px/face.
+    var limiter = Marzipano.util.compose(
+      Marzipano.RectilinearView.limit.vfov(35*Math.PI/180, 110*Math.PI/180),
+      Marzipano.RectilinearView.limit.hfov(35*Math.PI/180, 120*Math.PI/180),
+      Marzipano.RectilinearView.limit.pitch(-Math.PI/2, Math.PI/2)
+    );
     var view = new Marzipano.RectilinearView(data.initialViewParameters, limiter);
 
     var scene = viewer.createScene({
@@ -86,17 +93,6 @@
       geometry: geometry,
       view: view,
       pinFirstLevel: true
-    });
-
-    view.addEventListener('change', function() {
-      try {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({
-            type: 'MARZIPANO_VIEW_CHANGED',
-            yaw: view.yaw()
-          }, '*');
-        }
-      } catch (err) {}
     });
 
     // Create link hotspots.
@@ -408,8 +404,8 @@
     return null;
   }
 
-  // Display the initial scene.
-  switchScene(scenes[0]);
+  // Display the foyer on entry, falling back to the first scene if the export omits it.
+  switchScene(findSceneById(data.defaultSceneId) || scenes[0]);
 
   window.addEventListener('message', function(event) {
     if (!event || !event.data) return;

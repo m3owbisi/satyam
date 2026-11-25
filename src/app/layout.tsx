@@ -5,24 +5,23 @@ import "@fontsource/source-sans-3/300.css";
 import "@fontsource/source-sans-3/400.css";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Overlay from "@/components/Overlay";
-import Watermark from "@/components/Watermark";
-import OrientationModal from "@/components/OrientationModal";
 
 export const metadata: Metadata = {
   title: "One Crest | Satyam",
+  icons: { icon: "images/logo.png" },
 };
 
-// Logo, watermark, and controls persist across every page; each page renders only what sits beneath them.
+// Logo and controls persist across every page; each page renders only what sits beneath them.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
+      <head>
+        {/* The export step supplies a relative base for each production page. */}
+        {process.env.NODE_ENV === "development" && <base href="/" />}
+      </head>
       <body>
         <Navbar />
-        <Watermark />
-        <Overlay />
         <main>{children}</main>
-        <OrientationModal />
       </body>
     </html>
   );
