@@ -16,11 +16,11 @@
   const turnButtons = [...root.querySelectorAll('[data-turn]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const pageText = window.PERRY_CROSS_TEXT ?? [];
-  const total = 53;
+  let total = 53; // corrected from the PDF once it opens
   const ratio = 775 / 1552; // landscape spreads, print marks cropped
   const coverOverhang = 0; // paper pages, no board cover
   root.style.setProperty('--cover-overhang', `${coverOverhang}px`);
-  const warmed = new Set();
+  const bg = root.querySelector('.fb-bg');
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const mix = (from, to, progress) => from + (to - from) * progress;
   function smoothstep(from, to, value) {
@@ -52,22 +52,83 @@
     return [first, isCover(first + 1) ? null : first + 1];
   }
 
-  function pageUrl(index, detail = false) {
-    const number = String(index + 1).padStart(2, '0');
-    return `pages/page-${number}${detail ? '@2x' : ''}.webp`;
+  // Pages are drawn straight from the PDF (pdf.js, vendored in ./vendor), so replacing the PDF is the only step to change the brochure.
+  const pdfReady = import('./vendor/pdf.min.js').then((pdfjs) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+    return pdfjs.getDocument({ url: '../one-crest-brochure.pdf' }).promise;
+  }).then((doc) => {
+    if (doc.numPages !== total) {
+      total = doc.numPages;
+      refreshControls();
+    }
+    return doc;
+  });
+  const rendered = new Map();
+
+  // Each PDF page has a white print margin: find it on a small copy of the page and return the box inside it.
+  function trimBox(canvas) {
+    const w = 1000;
+    const h = Math.round(canvas.height * w / canvas.width);
+    const probe = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const g = probe.getContext('2d', { willReadFrequently: true });
+    g.drawImage(canvas, 0, 0, w, h);
+    const px = g.getImageData(0, 0, w, h).data;
+    const ink = (x, y) => px.subarray((y * w + x) * 4, (y * w + x) * 4 + 3).some((v) => v < 250);
+    // A line is printed once 15% of its sampled pixels are not white; stop looking after 3% of the width.
+    const printed = (length, at) => {
+      let hits = 0;
+      let samples = 0;
+      for (let i = 0; i < length; i += 4, samples++) hits += at(i);
+      return hits > samples * .15;
+    };
+    const margin = (length, at) => {
+      let n = 0;
+      while (n < w * .03 && !printed(length, (i) => at(n, i))) n++;
+      return n ? (n + 1) * canvas.width / w : 0; // one extra pixel clears the anti-aliased rim
+    };
+    const left = margin(h, (n, i) => ink(n, i));
+    const right = margin(h, (n, i) => ink(w - 1 - n, i));
+    const top = margin(w, (n, i) => ink(i, n));
+    const bottom = margin(w, (n, i) => ink(i, h - 1 - n));
+    return [left, top, canvas.width - left - right, canvas.height - top - bottom];
   }
 
-  function imageSize() {
-    if (reading) return '2716px';
-    const density = window.devicePixelRatio || 1;
-    const fit = layout.width * density < 1800 ? Math.min(layout.width, 1550 / density) : layout.width;
-    return `${Math.max(1, Math.floor(fit))}px`;
+  async function draw(index, detail) {
+    const page = await (await pdfReady).getPage(index + 1);
+    const flat = page.getViewport({ scale: 1 });
+    // Draw a little wider than the target so the trimmed page still reaches it.
+    const viewport = page.getViewport({ scale: (detail ? 3200 : 2000) * 1.03 / flat.width });
+    const full = Object.assign(document.createElement('canvas'),
+      { width: Math.ceil(viewport.width), height: Math.ceil(viewport.height) });
+    await page.render({ canvas: full, viewport }).promise;
+    page.cleanup();
+    const [x, y, width, height] = trimBox(full);
+    const out = Object.assign(document.createElement('canvas'),
+      { width: Math.round(width), height: Math.round(width * ratio) });
+    out.getContext('2d').drawImage(full, x, y, width, height, 0, 0, out.width, out.height);
+    const blob = await new Promise((resolve) => out.toBlob(resolve, 'image/jpeg', .9));
+    if (!blob) throw new Error(`Page ${index + 1} could not be drawn`);
+    const url = URL.createObjectURL(blob);
+    // The cover also fills the space around the book.
+    if (index === 0 && !detail) bg.style.backgroundImage = `url(${url})`;
+    return url;
+  }
+
+  function renderPage(index, detail = false) {
+    const key = index * 2 + Number(detail);
+    if (!rendered.has(key)) {
+      const job = draw(index, detail);
+      rendered.set(key, job);
+      job.catch(() => rendered.delete(key)); // a failed page is drawn again on the next try
+    }
+    return rendered.get(key);
   }
 
   function setImageSources(image, index) {
-    image.sizes = imageSize();
-    image.srcset = `${pageUrl(index)} 1552w, ${pageUrl(index, true)} 2716w`;
-    image.src = pageUrl(index);
+    renderPage(index, reading).then((url) => { image.src = url; }, () => {
+      image.dataset.failed = '';
+      if (book.contains(image)) refreshNotice();
+    });
   }
 
   function refreshNotice() {
@@ -82,14 +143,7 @@
       for (const direction of [1, -1]) {
         const next = nextPage(direction);
         if (next === null) continue;
-        for (const index of visiblePages(next)) {
-          if (index === null || warmed.has(index)) continue;
-          warmed.add(index);
-          const image = new Image();
-          image.fetchPriority = 'low';
-          image.addEventListener('error', () => warmed.delete(index), { once: true });
-          setImageSources(image, index);
-        }
+        for (const index of visiblePages(next)) if (index !== null) renderPage(index).catch(() => {});
       }
     };
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 550 });
@@ -113,10 +167,6 @@
       if (book.contains(image)) refreshNotice();
     });
     image.addEventListener('error', () => {
-      if (image.hasAttribute('srcset')) {
-        image.removeAttribute('srcset');
-        return;
-      }
       image.dataset.failed = '';
       if (book.contains(image)) refreshNotice();
     });
@@ -234,9 +284,8 @@
       mouseAnchor = undefined;
       setCamera({ x: 0, y: 0, scale: 1 }, 290);
     }
-    for (const image of book.querySelectorAll('img[srcset]')) {
-      image.sizes = imageSize();
-    }
+    // Zooming in swaps each page for a sharper drawing; the current one stays until it is ready.
+    for (const image of book.querySelectorAll('img')) setImageSources(image, Number(image.closest('[data-page]').dataset.page) - 1);
     settlingUntil = performance.now() + (reducedMotion.matches ? 0 : 270);
     refreshControls();
   }

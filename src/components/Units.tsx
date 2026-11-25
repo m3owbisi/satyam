@@ -38,7 +38,9 @@ export default function Units() {
               <span
                 className={`${styles.label} ${isLabelVisible ? styles.labelVisible : styles.labelHidden}`}
               >
-                {u.label.split(/(BHK)/).map((part, n) => (part === "BHK" ? <b key={n}>{part}</b> : part))}
+                {u.label.split(/(BHK|\d+)/).map((part, n) =>
+                  part === "BHK" ? <b key={n}>{part}</b> : /\d/.test(part) ? <span key={n} className={styles.num}>{part}</span> : part,
+                )}
               </span>
             </>
           );

@@ -38,25 +38,40 @@
   filter: none !important;
 }
 
+@font-face {
+  font-family: 'Argue DEMO';
+  src: url('../fonts/ArgueDemo.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Figma: 55px / 61px, #FBB636, uppercase, centred; the size scales down below 1920px wide */
 .label {
   position: absolute;
   inset: 50% 0 auto;
   translate: 0 -50%;
   text-align: center;
   text-transform: uppercase;
-  font-family: 'Ivy Mode', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif);
   font-style: normal;
   font-weight: 500;
-  font-size: clamp(2rem, 3.2vw, 45px);
-  line-height: 57px;
-  color: #fcb637;
-  filter: drop-shadow(0px 4px 8.9px rgba(0, 0, 0, 0.48));
+  font-size: clamp(2rem, 2.865vw, 55px);
+  line-height: 1.109;
+  letter-spacing: 0;
+  color: #FBB636;
+  text-shadow: 0px 4px 8.9px rgba(0, 0, 0, 0.48);
   pointer-events: none;
   white-space: nowrap;
   transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
 }
 
-/* digits stay light, "BHK" is heavy */
+/* the digits are Argue DEMO, "BHK" stays Playfair Display (heavy) */
+.num {
+  font-family: 'Argue DEMO', var(--font-serif);
+  font-weight: 400;
+}
+
 .label b {
   font-weight: 900;
 }

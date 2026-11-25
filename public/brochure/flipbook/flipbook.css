@@ -36,6 +36,13 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   background: transparent;
 }
 #perry-flipbook[data-transparent] { background: transparent; }
+/* The PDF cover, blurred, fills the space around the book. */
+#perry-flipbook .fb-bg {
+  position: absolute;
+  inset: -4rem;
+  background: center / cover no-repeat;
+  filter: blur(3rem) saturate(1.15) brightness(.92);
+}
 #perry-flipbook .fb-stage {
   position: absolute;
   inset: 0;
