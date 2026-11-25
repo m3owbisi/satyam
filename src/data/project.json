@@ -31,8 +31,8 @@
         "label": "2 BHK",
         "hasPano": false,
         "image": {
-          "src": "images/unit-2bhk.jpg",
-          "alt": "2 BHK living room with a marble feature wall and zebra-print rug"
+          "src": "images/unit-2bhk.webp",
+          "alt": "2 BHK living room with a tan leather sectional, zebra-print armchairs and a black marble floor"
         }
       },
       {
@@ -40,24 +40,24 @@
         "href": "../3bhk1/",
         "hasPano": true,
         "image": {
-          "src": "images/unit-3bhk-1.jpg",
-          "alt": "3 BHK living room with a sculpted gold feature wall and leopard-print sofa"
+          "src": "images/unit-3bhk-1.webp",
+          "alt": "3 BHK bedroom with a zebra-print rug, marble TV wall and city-view window"
         }
       },
       {
         "label": "3 BHK 2",
         "hasPano": false,
         "image": {
-          "src": "images/unit-3bhk-2.jpg",
-          "alt": "3 BHK living room with a curved cream sofa and framed portrait"
+          "src": "images/unit-3bhk-2.webp",
+          "alt": "3 BHK dining room with a leopard-print feature wall and zebra-print chairs"
         }
       },
       {
         "label": "4 BHK",
         "hasPano": true,
         "image": {
-          "src": "images/unit-4bhk.jpg",
-          "alt": "4 BHK master bedroom with a tufted bench and zebra cushion"
+          "src": "images/unit-4bhk.webp",
+          "alt": "4 BHK living room with a black crocodile-texture wall and leopard-print armchair"
         },
         "href": "../4bhk/"
       }

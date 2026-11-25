@@ -9,7 +9,7 @@ async function visit(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name !== '_next' && entry.name !== 'project-title' && entry.name !== 'tour-4bhk') await visit(file);
+      if (entry.name !== '_next' && entry.name !== 'project-title' && entry.name !== 'tour-4bhk' && entry.name !== 'flipbook') await visit(file);
     } else if (entry.name.endsWith('.html')) {
       const depth = path.relative(root, directory).split(path.sep).filter(Boolean).length;
       const base = depth ? '../'.repeat(depth) : './';

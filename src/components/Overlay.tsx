@@ -53,6 +53,12 @@ export default function Overlay({ isHome = false }: { isHome?: boolean }) {
           <a href="./" className={`hideable ${styles.btn}`} aria-label="Home">
             <Icon><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" /></Icon>
           </a>
+          <a href="brochure/" className={`hideable ${styles.btn}`} aria-label="Brochure" title="Brochure">
+            <Icon>
+              <path d="M3 5.5 9 4l6 1.5L21 4v14.5L15 20l-6-1.5L3 20Z" />
+              <path d="M9 4v14.5M15 5.5V20" />
+            </Icon>
+          </a>
         </>
       )}
       {!isHome && canFullscreen && (
