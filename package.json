@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/make-portable.mjs",
-    "start": "python3 -m http.server 3000 --bind 127.0.0.1 --directory out",
+    "start": "npx http-server out -p 3000 -c-1",
+    "preview": "npx http-server out -p 3001 -c-1",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
