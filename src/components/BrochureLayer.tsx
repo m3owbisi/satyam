@@ -1,6 +1,6 @@
 // The brochure flipbook (public/brochure/flipbook) above every page element except the overlay buttons (z-index 20).
 // It is a layer, not a route, so opening it never navigates and the page stays fullscreen.
-// The flipbook reads the PDF itself and paints its cover around the book; the dark fill only shows until that first page is drawn.
+// The flipbook loads its own page images (pages/*.webp); the dark fill only shows until the first page is drawn.
 export default function BrochureLayer() {
   return (
     <iframe

@@ -32,6 +32,8 @@ export default function Overlay({ isHome = false }: { isHome?: boolean }) {
     const onFsChange = () =>
       setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFsChange);
+    // Arriving already fullscreen (e.g. from the home page's Experience Now) fires no event.
+    onFsChange();
     return () => document.removeEventListener("fullscreenchange", onFsChange);
   }, []);
 
@@ -84,6 +86,7 @@ export default function Overlay({ isHome = false }: { isHome?: boolean }) {
               aria-label="Brochure"
               title="Brochure"
               aria-pressed={brochure}
+              style={brochure ? { display: "none" } : undefined}
               onClick={() => setBrochure((open) => !open)}
             >
               {/* Figma outline drawn with 1px lines; the 0.6 stroke on top of the fill makes them 1.6 */}
