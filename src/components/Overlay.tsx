@@ -115,6 +115,9 @@ export default function Overlay({ isHome = false }: { isHome?: boolean }) {
               <svg
                 viewBox="19.5 14.5 18 18"
                 fill="currentColor"
+                stroke="currentColor"
+                strokeWidth={0.6}
+                strokeLinejoin="round"
                 aria-hidden="true"
               >
                 <path
