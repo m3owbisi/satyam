@@ -29,7 +29,7 @@ const ArrowPointingLeft = () => (
   </svg>
 );
 
-export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour4bhk" }) {
+export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bhk" | "tour4bhk" }) {
   const tour = useProject()[tourKey];
   const defaultScene = tour.defaultSceneId || "0-living";
   const [activeSceneId, setActiveSceneId] = useState(defaultScene);

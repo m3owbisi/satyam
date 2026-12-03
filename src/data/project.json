@@ -29,7 +29,8 @@
     "items": [
       {
         "label": "2 BHK",
-        "hasPano": false,
+        "href": "../2bhk/",
+        "hasPano": true,
         "image": {
           "src": "images/unit-2bhk.webp",
           "alt": "2 BHK living room with a tan leather sectional, zebra-print armchairs and a black marble floor"
@@ -129,6 +130,67 @@
       }
     ],
     "src": "project-title/index.html"
+  },
+  "tour2bhk": {
+    "title": "2 BHK 360° Virtual Tour",
+    "src": "tour-2bhk/index.html",
+    "defaultSceneId": "7-foyer",
+    "rooms": [
+      {
+        "id": "foyer",
+        "label": "FOYER",
+        "sceneId": "7-foyer",
+        "image": ""
+      },
+      {
+        "id": "living-room",
+        "label": "LIVING ROOM",
+        "sceneId": "8-livingroom",
+        "image": ""
+      },
+      {
+        "id": "kitchen",
+        "label": "KITCHEN",
+        "sceneId": "3-kitchen",
+        "image": ""
+      },
+      {
+        "id": "living-balcony",
+        "label": "LIVING BALCONY",
+        "sceneId": "5-balcony",
+        "image": ""
+      },
+      {
+        "id": "bedroom-1",
+        "label": "BEDROOM 1",
+        "sceneId": "0-bedroom-1",
+        "image": ""
+      },
+      {
+        "id": "bedroom-2",
+        "label": "BEDROOM 2",
+        "sceneId": "1-bedroom-2",
+        "image": ""
+      },
+      {
+        "id": "bedroom-2-balcony",
+        "label": "BEDROOM 2 BALCONY",
+        "sceneId": "6-bedroom-2-balcony",
+        "image": ""
+      },
+      {
+        "id": "bedroom-2-washroom",
+        "label": "BEDROOM 2 WASHROOM",
+        "sceneId": "4-washroom-2",
+        "image": ""
+      },
+      {
+        "id": "common-washroom",
+        "label": "COMMON WASHROOM",
+        "sceneId": "2-common-washroom",
+        "image": ""
+      }
+    ]
   },
   "tour4bhk": {
     "title": "4 BHK 360° Virtual Tour",

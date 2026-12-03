@@ -42,5 +42,6 @@ export interface TourConfig {
 export interface ProjectScreens {
   units: { title: string; items: Unit[] };
   tour: TourConfig;
+  tour2bhk: TourConfig;
   tour4bhk: TourConfig;
 }
