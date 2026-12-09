@@ -55,16 +55,18 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
     }
   }, []);
 
-  // Listen for scene change events from Marzipano viewer (e.g. when clicking link hotspots)
+  // Listen for scene change events from Marzipano viewer or FloorPlan modal
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
       if (e.data && e.data.type === "MARZIPANO_SCENE_CHANGED" && e.data.sceneId) {
         setActiveSceneId(e.data.sceneId);
+      } else if (e.data && e.data.type === "TOUR_SELECT_SCENE" && e.data.sceneId) {
+        selectScene(e.data.sceneId);
       }
     };
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, []);
+  }, [selectScene]);
 
   // Auto-scroll track to keep the active room centered in the viewport
   useEffect(() => {
