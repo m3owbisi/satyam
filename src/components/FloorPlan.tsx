@@ -93,7 +93,7 @@ export const FLOOR_PLANS: Record<TourKey, PlanSpec> = {
       { id: "bedroom-2", label: "BEDROOM 2", sceneId: "10-master-bedroom-02", dotX: 161, dotY: 408, labelCx: 161.5, labelCy: 382 },
       { id: "bedroom-2-washroom", label: "BEDROOM 2 WASHROOM", sceneId: "14-bedroom-02-washroom", dotX: 93, dotY: 413, labelCx: 128.5, labelCy: 392 },
       { id: "bedroom-2-wiw", label: "BEDROOM 2 WIW", sceneId: "12-bedroom-02-wiw", dotX: 106, dotY: 370, labelCx: 109, labelCy: 344 },
-      { id: "kitchen", label: "KITCHEN", sceneId: "3-kitchen", dotX: 337, dotY: 256, labelCx: 337.5, labelCy: 282 },
+      { id: "kitchen", label: "KITCHEN", sceneId: "3-kitchen", dotX: 337, dotY: 256, labelCx: 337.5, labelCy: 230 },
       { id: "bedroom-3", label: "BEDROOM 3", sceneId: "11-bedroom03", dotX: 240, dotY: 248, labelCx: 240.5, labelCy: 222 },
       { id: "bedroom-4", label: "BEDROOM 4", sceneId: "9-bedroom-04", dotX: 153, dotY: 203, labelCx: 153.5, labelCy: 177 },
       { id: "bedroom-4-washroom", label: "BEDROOM 4 WASHROOM", sceneId: "15-bedroom-04-washroom", dotX: 131, dotY: 272, labelCx: 162.5, labelCy: 246 },
