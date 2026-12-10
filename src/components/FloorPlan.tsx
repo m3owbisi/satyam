@@ -125,11 +125,14 @@ export default function FloorPlan({
   w = MODAL_W,
   h = MODAL_H,
   onSelect,
+  active,
 }: {
   plan: PlanSpec;
   w?: number;
   h?: number;
   onSelect: (spot: PlanSpot) => void;
+  /** Spot for the route the visitor is on; drawn like a hovered dot. */
+  active?: (spot: PlanSpot) => boolean;
 }) {
   return (
     <div className={styles.planCanvas}>
@@ -156,6 +159,7 @@ export default function FloorPlan({
             }}
             aria-label={spot.label}
             aria-disabled={!spot.sceneId && !spot.tour}
+            data-active={active?.(spot) || undefined}
             data-no-scene={(!spot.sceneId && !spot.tour) || undefined}
             onClick={() => onSelect(spot)}
           />

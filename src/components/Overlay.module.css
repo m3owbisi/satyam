@@ -124,7 +124,8 @@
 }
 
 .planDot:hover,
-.planDot:focus-visible {
+.planDot:focus-visible,
+.planDot[data-active] {
   transform: translate(-50%, -50%) scale(1.22);
   box-shadow: 0px 0px 6px 7px rgba(251, 182, 54, 0.78);
   z-index: 4;
@@ -154,7 +155,8 @@
 }
 
 .planDot:hover + .planLabel,
-.planDot:focus-visible + .planLabel {
+.planDot:focus-visible + .planLabel,
+.planDot[data-active] + .planLabel {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, -50%) scale(1);
