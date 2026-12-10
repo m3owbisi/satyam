@@ -3,10 +3,12 @@ import styles from "./Overlay.module.css";
 
 export type TourKey = "tour" | "tour2bhk" | "tour4bhk";
 
-interface PlanSpot {
+export interface PlanSpot {
   id: string;
   label: string;
   sceneId?: string;
+  /** Typical-plan spots open this unit plan instead of a scene. */
+  tour?: TourKey;
   /** Center of the 16px dot in Figma's 762x636 modal coordinates. */
   dotX: number;
   dotY: number;
@@ -15,8 +17,12 @@ interface PlanSpot {
   labelCy: number;
 }
 
-interface PlanSpec {
+export interface PlanSpec {
   title: string;
+  /** Caption under the unit plan. */
+  name: string;
+  /** Route-relative URL (same form as Units' links) so Next's client router keeps fullscreen alive. */
+  route: string;
   src: string;
   /** Image box inside the 762x636 modal in Figma coordinates. */
   img: { left: number; top: number; width: number; height: number };
@@ -29,6 +35,8 @@ const MODAL_H = 636;
 export const FLOOR_PLANS: Record<TourKey, PlanSpec> = {
   tour2bhk: {
     title: "2 BHK Floor & Unit Plan",
+    name: "2 BHK",
+    route: "../2bhk/",
     src: "images/plan-2bhk.webp",
     img: { left: -95.5, top: 0, width: 954, height: 636 },
     spots: [
@@ -45,6 +53,8 @@ export const FLOOR_PLANS: Record<TourKey, PlanSpec> = {
   },
   tour: {
     title: "3 BHK 1 Floor & Unit Plan",
+    name: "3 BHK 1",
+    route: "../3bhk1/",
     src: "images/plan-3bhk.webp",
     img: { left: -31, top: 38.5, width: 838, height: 558 },
     spots: [
@@ -66,6 +76,8 @@ export const FLOOR_PLANS: Record<TourKey, PlanSpec> = {
   },
   tour4bhk: {
     title: "4 BHK Floor & Unit Plan",
+    name: "4 BHK",
+    route: "../4bhk/",
     src: "images/plan-4bhk.webp",
     img: { left: 0, top: 64, width: 762, height: 508 },
     spots: [
@@ -90,17 +102,35 @@ export const FLOOR_PLANS: Record<TourKey, PlanSpec> = {
   },
 };
 
+// Figma frame 1575x677; dot/label centres taken from the design.
+export const TYPICAL_W = 1575;
+export const TYPICAL_H = 677;
+export const TYPICAL_PLAN: PlanSpec = {
+  title: "Typical Floor Plan",
+  name: "Typical",
+  route: "",
+  src: "images/typical-floor-plan.webp",
+  img: { left: 30, top: 6, width: 1515, height: 665 },
+  spots: [
+    { id: "4bhk", label: "4 BHK", tour: "tour4bhk", dotX: 365, dotY: 447, labelCx: 364.5, labelCy: 414 },
+    { id: "3bhk1", label: "3 BHK 1", tour: "tour", dotX: 542, dotY: 447, labelCx: 549.5, labelCy: 414 },
+    { id: "2bhk", label: "2 BHK", tour: "tour2bhk", dotX: 760, dotY: 234, labelCx: 759.5, labelCy: 206 },
+  ],
+};
+
 const pct = (v: number, total: number) => `${(v / total) * 100}%`;
 
 export default function FloorPlan({
-  tourKey,
-  onSelectScene,
+  plan,
+  w = MODAL_W,
+  h = MODAL_H,
+  onSelect,
 }: {
-  tourKey: TourKey;
-  onSelectScene: (sceneId: string) => void;
+  plan: PlanSpec;
+  w?: number;
+  h?: number;
+  onSelect: (spot: PlanSpot) => void;
 }) {
-  const plan = FLOOR_PLANS[tourKey];
-
   return (
     <div className={styles.planCanvas}>
       <img
@@ -108,10 +138,10 @@ export default function FloorPlan({
         alt={plan.title}
         className={styles.planImage}
         style={{
-          left: pct(plan.img.left, MODAL_W),
-          top: pct(plan.img.top, MODAL_H),
-          width: pct(plan.img.width, MODAL_W),
-          height: pct(plan.img.height, MODAL_H),
+          left: pct(plan.img.left, w),
+          top: pct(plan.img.top, h),
+          width: pct(plan.img.width, w),
+          height: pct(plan.img.height, h),
         }}
         draggable={false}
       />
@@ -121,22 +151,20 @@ export default function FloorPlan({
             type="button"
             className={styles.planDot}
             style={{
-              left: pct(spot.dotX, MODAL_W),
-              top: pct(spot.dotY, MODAL_H),
+              left: pct(spot.dotX, w),
+              top: pct(spot.dotY, h),
             }}
             aria-label={spot.label}
-            aria-disabled={!spot.sceneId}
-            data-no-scene={!spot.sceneId || undefined}
-            onClick={() => {
-              if (spot.sceneId) onSelectScene(spot.sceneId);
-            }}
+            aria-disabled={!spot.sceneId && !spot.tour}
+            data-no-scene={(!spot.sceneId && !spot.tour) || undefined}
+            onClick={() => onSelect(spot)}
           />
           <span
             className={styles.planLabel}
             aria-hidden="true"
             style={{
-              left: pct(spot.labelCx, MODAL_W),
-              top: pct(spot.labelCy, MODAL_H),
+              left: pct(spot.labelCx, w),
+              top: pct(spot.labelCy, h),
             }}
           >
             {spot.label}
