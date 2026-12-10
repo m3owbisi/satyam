@@ -131,6 +131,13 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
           src={tour.src}
           title={`One Crest ${tour.title}`}
           className={styles.panoFrame}
+          onLoad={() => {
+            // Set by the floor-plan modal when a room of this tour was picked from another route.
+            const id = sessionStorage.getItem(`scene:${tourKey}`);
+            if (!id) return;
+            sessionStorage.removeItem(`scene:${tourKey}`);
+            selectScene(id);
+          }}
           allow="fullscreen; accelerometer; gyroscope; magnetometer"
         />
         <div className={styles.vignette} aria-hidden="true" />
