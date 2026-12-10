@@ -98,69 +98,36 @@
   display: block;
 }
 
-.planDot {
+.planSvg {
   position: absolute;
-  width: clamp(11px, 2.1%, 16px);
-  height: clamp(11px, 2.52%, 16px);
-  padding: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.84);
-  border: 0.6px solid #FBB636;
-  box-shadow: 0px 0px 4px 5px rgba(251, 182, 54, 0.51);
-  transform: translate(-50%, -50%);
-  cursor: pointer;
+  max-width: none;
+  display: block;
   z-index: 2;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.planDot::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
+.planArea {
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: all;
+  outline: none;
+  transition: opacity 0.2s ease;
 }
 
-.planDot[data-no-scene] {
+.planArea[data-no-scene] {
   cursor: default;
 }
 
-.planDot:hover,
-.planDot:focus-visible,
-.planDot[data-active] {
-  transform: translate(-50%, -50%) scale(1.22);
-  box-shadow: 0px 0px 6px 7px rgba(251, 182, 54, 0.78);
-  z-index: 4;
-}
-
-.planLabel {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 14px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.7);
-  color: #FFFFFF;
-  font-family: var(--font-body);
-  font-size: clamp(9px, 1.57%, 12px);
-  line-height: 10px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 5;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, -50%) scale(0.95);
-  transition: opacity 0.18s ease, transform 0.18s var(--ease), visibility 0s linear 0.18s;
-}
-
-.planDot:hover + .planLabel,
-.planDot:focus-visible + .planLabel,
-.planDot[data-active] + .planLabel {
+.planArea:hover,
+.planArea:focus-visible,
+.planArea:active,
+.planArea[data-active] {
   opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
-  transition: opacity 0.18s ease, transform 0.18s var(--ease), visibility 0s;
+}
+
+.planArea:focus-visible {
+  stroke: rgba(254, 243, 202, 0.75);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 
 /* Typical floor plan fills the screen; the unit-plan modal keeps its own size */

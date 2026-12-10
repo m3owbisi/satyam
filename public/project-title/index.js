@@ -404,8 +404,13 @@
     return null;
   }
 
-  // Display the foyer on entry, falling back to the first scene if the export omits it.
-  switchScene(findSceneById(data.defaultSceneId) || scenes[0]);
+  // Display the requested room (from URL hash) on entry, falling back to defaultSceneId.
+  var initialSceneId = null;
+  try {
+    var match = window.location.hash.match(/scene=([^&]+)/);
+    if (match) initialSceneId = decodeURIComponent(match[1]);
+  } catch (err) {}
+  switchScene(findSceneById(initialSceneId) || findSceneById(data.defaultSceneId) || scenes[0]);
 
   window.addEventListener('message', function(event) {
     if (!event || !event.data) return;

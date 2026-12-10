@@ -11,6 +11,12 @@
   height: 100%;
   border: 0;
   display: block;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+
+.panoFrameReady {
+  opacity: 1;
 }
 
 /* Subtle luxury top and bottom gradient vignette for seamless control contrast */

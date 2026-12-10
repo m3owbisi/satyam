@@ -33,6 +33,8 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
   const tour = useProject()[tourKey];
   const defaultScene = tour.defaultSceneId || "0-living";
   const [activeSceneId, setActiveSceneId] = useState(defaultScene);
+  const [iframeSrc, setIframeSrc] = useState<string>();
+  const [frameReady, setFrameReady] = useState(false);
 
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -40,6 +42,19 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
   const startX = useRef(0);
   const scrollLeftStart = useRef(0);
   const hasDragged = useRef(false);
+
+  // Resolve any cross-BHK room selection before mounting the iframe so the viewer opens straight on that scene.
+  useEffect(() => {
+    setFrameReady(false);
+    const pending = sessionStorage.getItem(`scene:${tourKey}`);
+    if (pending) {
+      setActiveSceneId(pending);
+      setIframeSrc(`${tour.src}#scene=${encodeURIComponent(pending)}`);
+    } else {
+      setActiveSceneId(defaultScene);
+      setIframeSrc(tour.src);
+    }
+  }, [tourKey, tour.src, defaultScene]);
 
   // Switch scene in the Marzipano iframe
   const selectScene = useCallback((sceneId: string) => {
@@ -60,6 +75,7 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
     const handleMessage = (e: MessageEvent) => {
       if (e.data && e.data.type === "MARZIPANO_SCENE_CHANGED" && e.data.sceneId) {
         setActiveSceneId(e.data.sceneId);
+        setFrameReady(true);
       } else if (e.data && e.data.type === "TOUR_SELECT_SCENE" && e.data.sceneId) {
         selectScene(e.data.sceneId);
       }
@@ -126,20 +142,19 @@ export default function Tour({ tourKey = "tour" }: { tourKey?: "tour" | "tour2bh
 
       {/* 360 Marzipano Virtual Tour Viewport */}
       <div className={`enter-fade ${styles.scene}`}>
-        <iframe
-          ref={iframeRef}
-          src={tour.src}
-          title={`One Crest ${tour.title}`}
-          className={styles.panoFrame}
-          onLoad={() => {
-            // Set by the floor-plan modal when a room of this tour was picked from another route.
-            const id = sessionStorage.getItem(`scene:${tourKey}`);
-            if (!id) return;
-            sessionStorage.removeItem(`scene:${tourKey}`);
-            selectScene(id);
-          }}
-          allow="fullscreen; accelerometer; gyroscope; magnetometer"
-        />
+        {iframeSrc && (
+          <iframe
+            ref={iframeRef}
+            src={iframeSrc}
+            title={`One Crest ${tour.title}`}
+            className={`${styles.panoFrame} ${frameReady ? styles.panoFrameReady : ""}`}
+            onLoad={() => {
+              sessionStorage.removeItem(`scene:${tourKey}`);
+              setFrameReady(true);
+            }}
+            allow="fullscreen; accelerometer; gyroscope; magnetometer"
+          />
+        )}
         <div className={styles.vignette} aria-hidden="true" />
       </div>
 
