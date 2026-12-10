@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./Overlay.module.css";
 import BrochureLayer from "./BrochureLayer";
-import FloorPlan, { type TourKey } from "./FloorPlan";
+import FloorPlan, { FLOOR_PLANS, TYPICAL_H, TYPICAL_PLAN, TYPICAL_W, type PlanSpot, type TourKey } from "./FloorPlan";
 
 const stroke = {
   fill: "none",
@@ -33,6 +34,11 @@ export default function Overlay({
   const [viewOff, setViewOff] = useState(false);
   const [brochure, setBrochure] = useState(false);
   const [floorPlan, setFloorPlan] = useState(false);
+  // Typical floor plan overlay on top of the unit plan, and which BHK's unit plan is shown.
+  const [typical, setTypical] = useState(false);
+  const [planKey, setPlanKey] = useState(tourKey);
+  // Client-side navigation keeps the page (and so fullscreen) alive; only the minimize button leaves fullscreen.
+  const router = useRouter();
 
   // iPhone Safari has no page Fullscreen API, so the button only renders where it works.
   useEffect(() => {
@@ -54,11 +60,11 @@ export default function Overlay({
   useEffect(() => {
     if (!floorPlan) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFloorPlan(false);
+      if (e.key === "Escape") typical ? setTypical(false) : setFloorPlan(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [floorPlan]);
+  }, [floorPlan, typical]);
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -83,6 +89,8 @@ export default function Overlay({
               onClick={() => {
                 if (brochure) {
                   setBrochure(false);
+                } else if (typical) {
+                  setTypical(false);
                 } else if (floorPlan) {
                   setFloorPlan(false);
                 } else {
@@ -94,7 +102,16 @@ export default function Overlay({
                 <path d="M19 12H5M12 19l-7-7 7-7" strokeWidth="2" />
               </Icon>
             </button>
-            <a href="./" className={`hideable ${styles.btn}`} aria-label="Home">
+            <a
+              href="./"
+              className={`hideable ${styles.btn}`}
+              aria-label="Home"
+              onClick={(e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                e.preventDefault();
+                router.push("../");
+              }}
+            >
               <Icon>
                 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z" />
               </Icon>
@@ -130,7 +147,11 @@ export default function Overlay({
                 aria-label="Floor & Unit Plan"
                 title="Floor & Unit Plan"
                 aria-pressed={floorPlan}
-                onClick={() => setFloorPlan((open) => !open)}
+                onClick={() => {
+                  setPlanKey(tourKey);
+                  setTypical(false);
+                  setFloorPlan((open) => !open);
+                }}
               >
                 <svg
                   viewBox="19.5 14.5 18 18"
@@ -194,26 +215,54 @@ export default function Overlay({
         )}
       </div>
       {brochure && <BrochureLayer />}
-      {tourKey && floorPlan && (
+      {tourKey && planKey && floorPlan && (
         <div
           className={styles.planBackdrop}
           onClick={() => setFloorPlan(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Floor & Unit Plan"
+          aria-label={typical ? TYPICAL_PLAN.title : "Floor & Unit Plan"}
         >
-          <div
-            className={styles.planModal}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <FloorPlan
-              tourKey={tourKey}
-              onSelectScene={(sceneId) => {
-                window.postMessage({ type: "TOUR_SELECT_SCENE", sceneId }, "*");
-                setFloorPlan(false);
-              }}
-            />
-          </div>
+          {typical ? (
+            <div
+              className={`${styles.planModal} ${styles.typicalModal}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <FloorPlan
+                plan={TYPICAL_PLAN}
+                w={TYPICAL_W}
+                h={TYPICAL_H}
+                onSelect={(spot) => {
+                  if (spot.tour) setPlanKey(spot.tour);
+                  setTypical(false);
+                }}
+              />
+            </div>
+          ) : (
+            <div
+              className={styles.planModal}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button type="button" className={styles.planTab} onClick={() => setTypical(true)}>
+                Floor Plan
+              </button>
+              <FloorPlan
+                plan={FLOOR_PLANS[planKey]}
+                onSelect={(spot: PlanSpot) => {
+                  if (!spot.sceneId) return;
+                  if (planKey === tourKey) {
+                    window.postMessage({ type: "TOUR_SELECT_SCENE", sceneId: spot.sceneId }, "*");
+                  } else {
+                    // The target tour reads this on load (see Tour.tsx).
+                    sessionStorage.setItem(`scene:${planKey}`, spot.sceneId);
+                    router.push(FLOOR_PLANS[planKey].route);
+                  }
+                  setFloorPlan(false);
+                }}
+              />
+              <p className={styles.planCaption}>{FLOOR_PLANS[planKey].name} Unit Plan</p>
+            </div>
+          )}
         </div>
       )}
     </>
